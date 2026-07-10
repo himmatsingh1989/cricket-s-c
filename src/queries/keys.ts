@@ -1,0 +1,16 @@
+export const queryKeys = {
+  athlete: (athleteId: string) => ['athlete', athleteId] as const,
+  todaySession: (athleteId: string) => ['todaySession', athleteId] as const,
+  exercise: (exerciseId: string) => ['exercise', exerciseId] as const,
+  weekSchedule: (athleteId: string) => ['weekSchedule', athleteId] as const,
+  loadSummary: (athleteId: string) => ['loadSummary', athleteId] as const,
+  performanceTrends: (athleteId: string) => ['performanceTrends', athleteId] as const,
+  personalBests: (athleteId: string) => ['personalBests', athleteId] as const,
+  seasonTotals: (athleteId: string) => ['seasonTotals', athleteId] as const,
+  todayWellness: (athleteId: string) => ['todayWellness', athleteId] as const,
+  readinessState: (athleteId: string) => ['readinessState', athleteId] as const,
+  inbox: (athleteId: string) => ['inbox', athleteId] as const,
+  settings: (athleteId: string) => ['settings', athleteId] as const,
+  squad: () => ['squad'] as const,
+  plannerWeek: () => ['plannerWeek'] as const,
+};
