@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#e9e7e1;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 0}
+  a{color:inherit}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .cap{font:500 12px 'IBM Plex Mono',monospace;color:rgba(0,0,0,.4);letter-spacing:.04em;margin-bottom:18px}
+  .phone{width:352px;border-radius:46px;padding:11px;background:#1a1a1a;box-shadow:0 40px 80px -30px rgba(0,0,0,.5),0 10px 24px -10px rgba(0,0,0,.3)}
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:27px;border-radius:16px;background:#1a1a1a;z-index:20}
+  .screen{border-radius:35px;overflow:hidden;position:relative;height:724px;display:flex;flex-direction:column;background:#f6f5f2;color:#1a1a1a}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:15px 28px 6px;font:600 13px 'Space Grotesk',sans-serif;flex:none;z-index:10}
+  .batt{border:1.5px solid #1a1a1a;border-radius:3px;width:20px;height:11px;display:inline-block;position:relative}
+  .batt::after{content:"";position:absolute;top:1.5px;bottom:1.5px;left:1.5px;right:6px;background:#1a1a1a;border-radius:1px}
+  .scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+  .scroll::-webkit-scrollbar{width:0}
+  .tabbar{flex:none;display:flex;justify-content:space-around;align-items:center;padding:11px 20px 22px;background:#fff;border-top:1px solid #efedea}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 9px 'Space Grotesk',sans-serif;cursor:pointer}
+  .tab-ico{width:22px;height:22px;border-radius:7px}
+  .btn{cursor:pointer;user-select:none;transition:transform .12s ease,background .15s ease}
+  .btn:active{transform:scale(.97)}
+</style>
+</helmet>
+
+<div class="cap">CRICKET S&amp;C · SESSION FLOW · TAP TO INTERACT</div>
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="statusbar"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+
+    <!-- ============ HOME ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div class="scroll" style="padding:8px 22px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin:10px 0 22px">
+        <div>
+          <div class="mono" style="font-size:12px;color:rgba(0,0,0,.45);letter-spacing:.02em">SAT · 6 JUL</div>
+          <div style="font-size:23px;font-weight:600;margin-top:3px">Morning, Arjun</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="btn" onClick="{{ goInbox }}" style="width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;position:relative"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span style="position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#d64530;border:2px solid #fff"></span></div>
+          <div class="btn" onClick="{{ goProfile }}" style="width:42px;height:42px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">AK</div>
+        </div>
+      </div>
+
+      <div class="btn" onClick="{{ goWellness }}" style="background:#fff;border-radius:22px;padding:22px 22px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">READINESS <span style="color:rgba(0,0,0,.3);font-weight:500">· {{ checkinTag }}</span></span>
+          <span class="mono" style="font-size:11px;color:{{ homeStatusColor }};background:{{ homeStatusBg }};padding:3px 8px;border-radius:20px">{{ homeStatus }}</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:14px">
+          <div style="font-size:62px;font-weight:600;line-height:.9;letter-spacing:-.03em;color:{{ homeStatusColor }}">{{ homeReadiness }}</div>
+          <div style="padding-bottom:8px;font-size:12px;color:rgba(0,0,0,.5);line-height:1.4">{{ homeReadinessNote }}</div>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid #efedea">
+          <div style="flex:1"><div class="mono" style="font-size:17px;font-weight:500">7.8h</div><div style="font-size:10.5px;color:rgba(0,0,0,.45);margin-top:2px">Sleep</div></div>
+          <div style="flex:1"><div class="mono" style="font-size:17px;font-weight:500">48<span style="font-size:11px">ms</span></div><div style="font-size:10.5px;color:rgba(0,0,0,.45);margin-top:2px">HRV</div></div>
+          <div style="flex:1"><div class="mono" style="font-size:17px;font-weight:500">{{ homeSoreness }}<span style="font-size:11px">/10</span></div><div style="font-size:10.5px;color:rgba(0,0,0,.45);margin-top:2px">Soreness</div></div>
+        </div>
+      </div>
+
+      <div style="margin:20px 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">TODAY'S SESSION</div>
+      <div class="btn" onClick="{{ goSession }}" style="background:#d64530;color:#fff;border-radius:22px;padding:20px 22px;position:relative;overflow:hidden">
+        <div style="position:absolute;right:-24px;top:-24px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08)"></div>
+        <div class="mono" style="font-size:11px;letter-spacing:.05em;opacity:.8;font-weight:600">GYM · 55 MIN</div>
+        <div style="font-size:22px;font-weight:600;margin:6px 0 2px">Lower-Body Power</div>
+        <div style="font-size:12.5px;opacity:.85">Trap-bar deadlift · Nordic curl · Pogo</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:18px">
+          <span style="background:#fff;color:#d64530;font-weight:600;font-size:13px;padding:9px 18px;border-radius:30px">Start →</span>
+          <span style="font-size:12px;opacity:.85">6 exercises</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <div style="flex:1;background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="font-size:10.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">WORKLOAD ACWR</div>
+          <div class="mono" style="font-size:24px;font-weight:600;margin-top:5px">1.08</div>
+          <div style="height:5px;border-radius:3px;background:#eceae6;margin-top:8px;position:relative"><span style="position:absolute;left:20%;right:22%;top:0;bottom:0;background:#1f9d55;border-radius:3px"></span><span style="position:absolute;left:54%;top:-2px;width:9px;height:9px;border-radius:50%;background:#1a1a1a"></span></div>
+          <div style="font-size:10px;color:#1f9d55;margin-top:6px">In the safe zone</div>
+        </div>
+        <div style="flex:1;background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="font-size:10.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">BALLS · 7D</div>
+          <div class="mono" style="font-size:24px;font-weight:600;margin-top:5px">312</div>
+          <div style="display:flex;gap:3px;align-items:flex-end;height:20px;margin-top:8px">
+            <span style="flex:1;height:40%;background:#e2ded5;border-radius:2px"></span><span style="flex:1;height:70%;background:#e2ded5;border-radius:2px"></span><span style="flex:1;height:30%;background:#e2ded5;border-radius:2px"></span><span style="flex:1;height:90%;background:#d64530;border-radius:2px"></span><span style="flex:1;height:55%;background:#e2ded5;border-radius:2px"></span><span style="flex:1;height:65%;background:#e2ded5;border-radius:2px"></span><span style="flex:1;height:45%;background:#e2ded5;border-radius:2px"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ SESSION OVERVIEW ============ -->
+    <sc-if value="{{ isSession }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:6px 22px 22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 16px">
+        <span class="btn mono" onClick="{{ goHome }}" style="font-size:13px;color:rgba(0,0,0,.55)">← Home</span>
+        <span class="mono" style="font-size:11px;color:rgba(0,0,0,.4)">GYM · 55 MIN</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#d64530">STRENGTH BLOCK 2 · DAY 1</div>
+      <div style="font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:6px 0 4px">Lower-Body<br>Power</div>
+      <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin-bottom:18px">Prime the posterior chain, then express force. Keep bar speed high — stop a rep if it slows.</div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ exercises }}" as="ex" hint-placeholder-count="6">
+          <div class="btn" onClick="{{ ex.onOpen }}" style="background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;align-items:center;gap:14px">
+            <div class="mono" style="width:26px;height:26px;border-radius:9px;background:{{ ex.numBg }};color:{{ ex.numColor }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none">{{ ex.num }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:15px;font-weight:600">{{ ex.name }}</div>
+              <div class="mono" style="font-size:10.5px;color:rgba(0,0,0,.45);margin-top:2px">{{ ex.scheme }} · {{ ex.tag }}</div>
+            </div>
+            <div class="mono" style="font-size:11px;color:{{ ex.statusColor }}">{{ ex.status }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div class="btn" onClick="{{ beginFirst }}" style="background:#d64530;color:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:600;font-size:15px;margin-top:16px">{{ beginLabel }}</div>
+    </div>
+    </sc-if>
+
+    <!-- ============ ACTIVE EXERCISE ============ -->
+    <sc-if value="{{ isExercise }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:6px 22px 22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px">
+        <span class="btn mono" onClick="{{ goSession }}" style="font-size:13px;color:rgba(0,0,0,.55)">← Exercises</span>
+        <span class="mono" style="font-size:12px;color:#1a1a1a;background:#e2ded5;padding:4px 10px;border-radius:20px">⏱ {{ ex.elapsed }}</span>
+      </div>
+
+      <div style="display:flex;gap:3px;margin-bottom:16px">
+        <sc-for list="{{ ex.pips }}" as="p" hint-placeholder-count="6">
+          <span style="flex:1;height:4px;border-radius:2px;background:{{ p.color }}"></span>
+        </sc-for>
+      </div>
+
+      <div class="mono" style="font-size:12px;color:#d64530;letter-spacing:.04em">EXERCISE {{ ex.num }} / {{ ex.total }} · {{ ex.tag }}</div>
+      <div style="font-size:27px;font-weight:700;letter-spacing:-.02em;margin:5px 0 2px">{{ ex.name }}</div>
+      <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin-bottom:14px">{{ ex.cue }}</div>
+
+      <div class="btn" onClick="{{ ex.onOpenDetail }}" style="background:#1a1a1a;color:#fff;border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:13px;margin-bottom:14px">
+        <span style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">▶</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13.5px;font-weight:600">How to · technique</div>
+          <div class="mono" style="font-size:10px;color:rgba(255,255,255,.6);margin-top:2px">{{ ex.muscles }} · TEMPO {{ ex.tempo }}</div>
+        </div>
+        <span style="color:rgba(255,255,255,.55);font-size:16px">→</span>
+      </div>
+
+      <div style="background:#fff;border-radius:20px;padding:6px 8px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+        <div style="display:flex;padding:10px 12px 8px;font-size:10px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.4)">
+          <span style="width:40px">SET</span><span style="flex:1">TARGET</span><span style="width:64px;text-align:right">LOAD</span><span style="width:34px"></span>
+        </div>
+        <sc-for list="{{ ex.sets }}" as="s" hint-placeholder-count="4">
+          <div class="btn" onClick="{{ s.onToggle }}" style="display:flex;align-items:center;padding:13px 12px;border-radius:14px;background:{{ s.rowBg }}">
+            <span class="mono" style="width:40px;font-size:15px;font-weight:600;color:{{ s.numColor }}">{{ s.n }}</span>
+            <span class="mono" style="flex:1;font-size:14px;color:{{ s.textColor }}">{{ s.reps }}</span>
+            <span class="mono" style="width:64px;text-align:right;font-size:14px;color:{{ s.textColor }}">{{ s.load }}</span>
+            <span style="width:34px;display:flex;justify-content:flex-end"><span style="width:24px;height:24px;border-radius:50%;border:2px solid {{ s.checkBorder }};background:{{ s.checkBg }};display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">{{ s.check }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <div style="flex:1;background:#fff;border-radius:16px;padding:13px 15px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="font-size:10px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">SETS DONE</div>
+          <div class="mono" style="font-size:20px;font-weight:600;margin-top:3px">{{ ex.doneCount }}<span style="font-size:12px;color:rgba(0,0,0,.4)">/{{ ex.total2 }}</span></div>
+        </div>
+        <div class="btn" onClick="{{ ex.onRest }}" style="flex:1;background:{{ ex.restBg }};border-radius:16px;padding:13px 15px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="font-size:10px;color:{{ ex.restTopColor }};font-weight:600;letter-spacing:.04em">{{ ex.restTop }}</div>
+          <div class="mono" style="font-size:20px;font-weight:600;margin-top:3px;color:{{ ex.restColor }}">{{ ex.restLabel }}</div>
+        </div>
+      </div>
+
+      <div class="btn" onClick="{{ ex.onNext }}" style="background:{{ ex.nextBg }};color:{{ ex.nextColor }};border-radius:18px;padding:16px;text-align:center;font-weight:600;font-size:15px;margin-top:14px">{{ ex.nextLabel }}</div>
+    </div>
+    </sc-if>
+
+    <!-- ============ EXERCISE DETAIL SHEET ============ -->
+    <sc-if value="{{ showDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#f6f5f2">
+      <!-- video hero -->
+      <div style="height:236px;flex:none;background:#1a1a1a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <div style="position:absolute;right:-50px;top:-40px;width:200px;height:200px;border-radius:50%;background:#d64530;opacity:.85"></div>
+        <div style="position:absolute;left:-40px;bottom:-50px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(255,255,255,.14)"></div>
+        <div class="statusbar" style="position:absolute;top:0;left:0;right:0;color:#f6f5f2"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+        <span class="btn" onClick="{{ det.onClose }}" style="position:absolute;top:52px;left:22px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;z-index:2">✕</span>
+        <div style="position:relative;z-index:1;text-align:center;color:#fff">
+          <div style="width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto">▶</div>
+          <div class="mono" style="font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-top:12px">TECHNIQUE · 0:42</div>
+        </div>
+      </div>
+
+      <div class="scroll" style="padding:20px 24px 24px">
+        <div class="mono" style="font-size:12px;color:#d64530;letter-spacing:.04em">{{ det.tag }}</div>
+        <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:4px 0 12px">{{ det.name }}</div>
+
+        <div style="display:flex;gap:10px;margin-bottom:20px">
+          <div style="flex:1;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)"><div style="font-size:9.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">TARGET</div><div style="font-size:12.5px;font-weight:600;margin-top:3px">{{ det.muscles }}</div></div>
+          <div style="width:88px;flex:none;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)"><div style="font-size:9.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">TEMPO</div><div class="mono" style="font-size:12.5px;font-weight:600;margin-top:3px">{{ det.tempo }}</div></div>
+        </div>
+
+        <div style="background:#eef3ef;border-left:3px solid #1f9d55;border-radius:0 12px 12px 0;padding:13px 16px;margin-bottom:22px">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.05em;color:#1f9d55;margin-bottom:4px">WHY IT MATTERS FOR CRICKET</div>
+          <div style="font-size:12.5px;color:rgba(0,0,0,.7);line-height:1.5">{{ det.why }}</div>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5);margin-bottom:12px">HOW TO PERFORM</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:22px">
+          <sc-for list="{{ det.steps }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;gap:13px;align-items:flex-start">
+              <span class="mono" style="width:24px;height:24px;border-radius:8px;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none">{{ s.n }}</span>
+              <span style="font-size:13px;line-height:1.45;color:#1a1a1a;padding-top:2px">{{ s.text }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5);margin-bottom:12px">COMMON FAULTS</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <sc-for list="{{ det.faults }}" as="f" hint-placeholder-count="2">
+            <div style="display:flex;gap:11px;align-items:center;background:#fbeeeb;border-radius:12px;padding:12px 15px">
+              <span style="color:#d64530;font-size:15px;flex:none">✕</span>
+              <span style="font-size:12.5px;color:rgba(0,0,0,.7);line-height:1.4">{{ f.text }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex:none;padding:12px 24px 24px;background:linear-gradient(to top,#f6f5f2 60%,rgba(246,245,242,0))">
+        <div class="btn" onClick="{{ det.onClose }}" style="background:#d64530;color:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:600;font-size:15px">Back to set</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ COMPLETE ============ -->
+    <sc-if value="{{ isComplete }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:6px 22px 22px;display:flex;flex-direction:column">
+      <div style="text-align:center;margin-top:26px">
+        <div style="width:76px;height:76px;border-radius:50%;background:#1f9d55;display:flex;align-items:center;justify-content:center;margin:0 auto;color:#fff;font-size:36px">✓</div>
+        <div style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:18px">Session complete</div>
+        <div style="font-size:13px;color:rgba(0,0,0,.5);margin-top:4px">Lower-Body Power · logged to your week</div>
+      </div>
+
+      <div style="background:#fff;border-radius:22px;padding:6px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:22px">
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #efedea"><span style="font-size:13px;color:rgba(0,0,0,.55)">Duration</span><span class="mono" style="font-size:15px;font-weight:600">{{ done.duration }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #efedea"><span style="font-size:13px;color:rgba(0,0,0,.55)">Sets completed</span><span class="mono" style="font-size:15px;font-weight:600">{{ done.sets }}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #efedea"><span style="font-size:13px;color:rgba(0,0,0,.55)">Session RPE</span><span class="mono" style="font-size:15px;font-weight:600">8 / 10</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 0"><span style="font-size:13px;color:rgba(0,0,0,.55)">sRPE training load</span><span class="mono" style="font-size:19px;font-weight:600;color:#d64530">{{ done.load }} <span style="font-size:11px;color:rgba(0,0,0,.4)">AU</span></span></div>
+      </div>
+
+      <div style="background:#e8f5ee;border-radius:18px;padding:16px 18px;margin-top:14px;display:flex;align-items:center;gap:14px">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:#1f9d55">ACWR UPDATED</div>
+          <div style="font-size:12.5px;color:rgba(0,0,0,.6);margin-top:3px">1.08 → 1.11 · still in the safe zone. Nice progressive load.</div>
+        </div>
+        <div class="mono" style="font-size:26px;font-weight:600;color:#1f9d55;flex:none">1.11</div>
+      </div>
+
+      <div class="btn" onClick="{{ goHome }}" style="background:#1a1a1a;color:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:600;font-size:15px;margin-top:16px">Done</div>
+    </div>
+    </sc-if>
+
+    <!-- ============ WELLNESS CHECK-IN ============ -->
+    <sc-if value="{{ isWellness }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:6px 22px 22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 0 16px">
+        <span class="btn mono" onClick="{{ goHome }}" style="font-size:13px;color:rgba(0,0,0,.55)">← Home</span>
+        <span class="mono" style="font-size:11px;color:rgba(0,0,0,.4)">SAT · 6 JUL</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#d64530">MORNING CHECK-IN</div>
+      <div style="font-size:28px;font-weight:700;letter-spacing:-.02em;margin:5px 0 4px">How's the body?</div>
+      <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin-bottom:20px">Four taps. We'll set your readiness and adjust today's load.</div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ checkin }}" as="m" hint-placeholder-count="4">
+          <div style="background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+              <span style="font-size:14px;font-weight:600">{{ m.label }}</span>
+              <span class="mono" style="font-size:11px;color:rgba(0,0,0,.45)">{{ m.hint }}</span>
+            </div>
+            <div style="display:flex;gap:9px">
+              <sc-for list="{{ m.dots }}" as="d" hint-placeholder-count="5">
+                <span class="btn" onClick="{{ d.onTap }}" style="flex:1;height:34px;border-radius:11px;background:{{ d.bg }};display:flex;align-items:center;justify-content:center;font:600 12px 'IBM Plex Mono',monospace;color:{{ d.fg }}">{{ d.n }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:14px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5)">PROJECTED READINESS</div>
+          <div style="font-size:12.5px;color:{{ previewColor }};margin-top:3px">{{ previewNote }}</div>
+        </div>
+        <div class="mono" style="font-size:40px;font-weight:600;line-height:1;color:{{ previewColor }}">{{ previewScore }}</div>
+      </div>
+
+      <div class="btn" onClick="{{ submitWellness }}" style="background:#d64530;color:#fff;border-radius:18px;padding:16px;text-align:center;font-weight:600;font-size:15px;margin-top:14px">Set readiness →</div>
+    </div>
+    </sc-if>
+
+    <!-- ============ LOAD TAB ============ -->
+    <sc-if value="{{ isLoad }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:8px 22px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin:10px 0 20px">
+        <div>
+          <div class="mono" style="font-size:12px;color:rgba(0,0,0,.45)">LAST 8 WEEKS</div>
+          <div style="font-size:23px;font-weight:600;margin-top:3px">Workload</div>
+        </div>
+        <span class="mono" style="font-size:11px;color:#1f9d55;background:#e8f5ee;padding:5px 10px;border-radius:20px;align-self:center">✓ well managed</span>
+      </div>
+
+      <!-- ACWR trend -->
+      <div style="background:#fff;border-radius:22px;padding:20px 20px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5)">ACWR</div>
+            <div class="mono" style="font-size:40px;font-weight:600;line-height:1;margin-top:4px">1.11</div>
+          </div>
+          <div class="mono" style="font-size:10px;color:rgba(0,0,0,.4);text-align:right;line-height:1.6">SAFE 0.8–1.3<br><span style="color:#1f9d55">+0.03 this week</span></div>
+        </div>
+        <div style="position:relative;height:96px;margin-top:16px;display:flex;align-items:flex-end;gap:7px">
+          <div style="position:absolute;left:0;right:0;top:22%;bottom:18%;background:#f2f8f4;border-top:1px dashed #bfe0cd;border-bottom:1px dashed #bfe0cd;border-radius:4px"></div>
+          <span style="position:relative;flex:1;height:52%;background:#e2ded5;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:61%;background:#e2ded5;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:44%;background:#e2ded5;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:70%;background:#e2ded5;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:88%;background:#eab04a;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:66%;background:#e2ded5;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:63%;background:#e2ded5;border-radius:4px 4px 0 0"></span>
+          <span style="position:relative;flex:1;height:72%;background:#d64530;border-radius:4px 4px 0 0"></span>
+        </div>
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:9px;color:rgba(0,0,0,.35);margin-top:6px"><span>W20</span><span>W27</span></div>
+      </div>
+
+      <!-- acute vs chronic -->
+      <div style="display:flex;gap:12px;margin-top:14px">
+        <div style="flex:1;background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="font-size:10.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">ACUTE · 7D</div>
+          <div class="mono" style="font-size:22px;font-weight:600;margin-top:5px">1,842 <span style="font-size:11px;color:rgba(0,0,0,.4)">AU</span></div>
+        </div>
+        <div style="flex:1;background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="font-size:10.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">CHRONIC · 28D</div>
+          <div class="mono" style="font-size:22px;font-weight:600;margin-top:5px">1,660 <span style="font-size:11px;color:rgba(0,0,0,.4)">AU</span></div>
+        </div>
+      </div>
+
+      <!-- bowling load -->
+      <div style="background:#fff;border-radius:22px;padding:18px 20px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5)">BOWLING LOAD · BALLS / WK</span>
+          <span class="mono" style="font-size:11px;color:rgba(0,0,0,.4)">312 this wk</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:60px;margin-top:14px">
+          <span style="flex:1;height:45%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:62%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:38%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:80%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:55%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:70%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:64%;background:#e2ded5;border-radius:3px"></span>
+          <span style="flex:1;height:72%;background:#d64530;border-radius:3px"></span>
+        </div>
+      </div>
+
+      <!-- wellness 7d -->
+      <div style="background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:14px">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5);margin-bottom:14px">WELLNESS · 7 DAYS</div>
+        <div style="display:flex;justify-content:space-between">
+          <div style="text-align:center"><div class="mono" style="font-size:18px;font-weight:600">7.6h</div><div style="font-size:9.5px;color:rgba(0,0,0,.45);margin-top:3px">SLEEP</div></div>
+          <div style="width:1px;background:#efedea"></div>
+          <div style="text-align:center"><div class="mono" style="font-size:18px;font-weight:600">46</div><div style="font-size:9.5px;color:rgba(0,0,0,.45);margin-top:3px">HRV avg</div></div>
+          <div style="width:1px;background:#efedea"></div>
+          <div style="text-align:center"><div class="mono" style="font-size:18px;font-weight:600">2.4</div><div style="font-size:9.5px;color:rgba(0,0,0,.45);margin-top:3px">SORENESS</div></div>
+          <div style="width:1px;background:#efedea"></div>
+          <div style="text-align:center"><div class="mono" style="font-size:18px;font-weight:600;color:#1f9d55">81</div><div style="font-size:9.5px;color:rgba(0,0,0,.45);margin-top:3px">READINESS</div></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ WEEK / HISTORY TAB ============ -->
+    <sc-if value="{{ isWeek }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:8px 22px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin:10px 0 18px">
+        <div>
+          <div class="mono" style="font-size:12px;color:rgba(0,0,0,.45)">WEEK 27 · PRE-SEASON</div>
+          <div style="font-size:23px;font-weight:600;margin-top:3px">This week</div>
+        </div>
+        <div style="text-align:right">
+          <div class="mono" style="font-size:22px;font-weight:600">{{ weekTotal }}</div>
+          <div style="font-size:9.5px;color:rgba(0,0,0,.45)">AU LOAD</div>
+        </div>
+      </div>
+
+      <!-- selectable load histogram -->
+      <div style="background:#fff;border-radius:22px;padding:18px 16px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+        <div style="display:flex;align-items:flex-end;gap:6px;height:96px">
+          <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+            <div class="btn" onClick="{{ d.onTap }}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px">
+              <div style="width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center">
+                <div style="width:74%;height:{{ d.barH }};background:{{ d.barBg }};border:{{ d.barBorder }};border-radius:5px 5px 0 0"></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+            <div class="btn" onClick="{{ d.onTap }}" style="flex:1;text-align:center">
+              <div style="font-size:10px;font-weight:600;color:{{ d.labelColor }}">{{ d.letter }}</div>
+              <div class="mono" style="font-size:12px;font-weight:600;color:{{ d.dateColor }};margin-top:3px;width:24px;height:24px;line-height:24px;border-radius:50%;background:{{ d.dateBg }};margin-left:auto;margin-right:auto">{{ d.date }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- selected day detail -->
+      <div style="background:{{ sel.cardBg }};color:{{ sel.cardFg }};border-radius:20px;padding:18px 20px;margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span class="mono" style="font-size:11px;letter-spacing:.05em;color:{{ sel.tagColor }}">{{ sel.day }} · {{ sel.tag }}</span>
+          <span class="mono" style="font-size:11px;color:{{ sel.tagColor }}">{{ sel.right }}</span>
+        </div>
+        <div style="font-size:20px;font-weight:600;margin:7px 0 3px">{{ sel.name }}</div>
+        <div style="font-size:12.5px;color:{{ sel.noteColor }};line-height:1.45">{{ sel.note }}</div>
+      </div>
+
+      <!-- performance trends -->
+      <div style="margin:20px 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">PERFORMANCE · 6 WEEKS</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ trends }}" as="t" hint-placeholder-count="3">
+          <div style="background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;align-items:center;gap:14px">
+            <div style="width:96px;flex:none">
+              <div style="font-size:10.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.03em">{{ t.label }}</div>
+              <div class="mono" style="font-size:19px;font-weight:600;margin-top:3px">{{ t.value }}<span style="font-size:10px;color:rgba(0,0,0,.4)">{{ t.unit }}</span></div>
+              <div class="mono" style="font-size:10px;color:{{ t.deltaColor }};margin-top:1px">{{ t.delta }}</div>
+            </div>
+            <div style="flex:1;display:flex;align-items:flex-end;gap:4px;height:38px">
+              <sc-for list="{{ t.bars }}" as="b" hint-placeholder-count="6">
+                <span style="flex:1;height:{{ b.h }};background:{{ b.bg }};border-radius:2px"></span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ INBOX OVERLAY ============ -->
+    <sc-if value="{{ showInbox }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#f6f5f2">
+      <div class="statusbar" style="color:#1a1a1a"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 22px 14px;border-bottom:1px solid #e7e3db">
+        <span class="btn" onClick="{{ goHome }}" style="font-size:18px;color:rgba(0,0,0,.5);width:24px">←</span>
+        <span style="font-size:16px;font-weight:600">Inbox</span>
+        <span class="btn mono" onClick="{{ markAllRead }}" style="font-size:11px;color:#d64530">{{ markLabel }}</span>
+      </div>
+      <div class="scroll" style="padding:14px 22px 24px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ inbox }}" as="n" hint-placeholder-count="5">
+          <div class="btn" onClick="{{ n.onTap }}" style="background:{{ n.bg }};border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;gap:13px;align-items:flex-start">
+            <div style="width:36px;height:36px;border-radius:11px;background:{{ n.iconBg }};color:{{ n.iconColor }};display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">{{ n.icon }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                <span style="font-size:13.5px;font-weight:600">{{ n.title }}</span>
+                <span class="mono" style="font-size:9.5px;color:rgba(0,0,0,.4);flex:none">{{ n.time }}</span>
+              </div>
+              <div style="font-size:12px;color:rgba(0,0,0,.6);line-height:1.45;margin-top:3px">{{ n.body }}</div>
+            </div>
+            <span style="width:8px;height:8px;border-radius:50%;background:{{ n.dot }};flex:none;margin-top:5px"></span>
+          </div>
+        </sc-for>
+        <div class="mono" style="text-align:center;font-size:10px;color:rgba(0,0,0,.35);margin-top:6px">— that's everything —</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ SETTINGS OVERLAY ============ -->
+    <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:31;display:flex;flex-direction:column;background:#f6f5f2">
+      <div class="statusbar" style="color:#1a1a1a"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+      <div style="display:flex;align-items:center;gap:14px;padding:6px 22px 14px;border-bottom:1px solid #e7e3db">
+        <span class="btn" onClick="{{ goProfile }}" style="font-size:18px;color:rgba(0,0,0,.5);width:20px">←</span>
+        <span style="font-size:16px;font-weight:600">Settings</span>
+      </div>
+      <div class="scroll" style="padding:16px 22px 24px">
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.45);margin:6px 0 10px">NOTIFICATIONS</div>
+        <div style="background:#fff;border-radius:16px;padding:2px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:20px">
+          <sc-for list="{{ toggles }}" as="t" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid {{ t.border }}">
+              <div><div style="font-size:13.5px;font-weight:500">{{ t.label }}</div><div class="mono" style="font-size:10px;color:rgba(0,0,0,.4);margin-top:2px">{{ t.hint }}</div></div>
+              <div class="btn" onClick="{{ t.onToggle }}" style="width:44px;height:26px;border-radius:14px;background:{{ t.trackBg }};position:relative;flex:none">
+                <span style="position:absolute;top:2px;left:{{ t.knobLeft }};width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s ease"></span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.45);margin:0 0 10px">UNITS</div>
+        <div style="display:flex;gap:9px;margin-bottom:20px">
+          <sc-for list="{{ unitOpts }}" as="u" hint-placeholder-count="2">
+            <div class="btn" onClick="{{ u.onSelect }}" style="flex:1;background:{{ u.bg }};border:1.5px solid {{ u.border }};border-radius:14px;padding:13px;text-align:center">
+              <div style="font-size:13.5px;font-weight:600;color:{{ u.color }}">{{ u.label }}</div>
+              <div class="mono" style="font-size:9.5px;color:{{ u.subColor }};margin-top:2px">{{ u.hint }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.45);margin:0 0 10px">CONNECTED DEVICES</div>
+        <div style="background:#fff;border-radius:16px;padding:2px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:20px">
+          <sc-for list="{{ devices }}" as="d" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid {{ d.border }}">
+              <div style="width:34px;height:34px;border-radius:10px;background:{{ d.iconBg }};display:flex;align-items:center;justify-content:center;font-size:14px;flex:none">{{ d.glyph }}</div>
+              <div style="flex:1"><div style="font-size:13.5px;font-weight:500">{{ d.name }}</div><div class="mono" style="font-size:10px;color:{{ d.statusColor }};margin-top:2px">{{ d.status }}</div></div>
+              <span class="btn mono" onClick="{{ d.onToggle }}" style="font-size:11px;color:{{ d.actionColor }}">{{ d.action }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.45);margin:0 0 10px">ACCOUNT</div>
+        <div style="background:#fff;border-radius:16px;padding:2px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #efedea"><span style="font-size:13.5px">Email</span><span class="mono" style="font-size:12px;color:rgba(0,0,0,.45)">arjun.kohli@email.com</span></div>
+          <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #efedea"><span style="font-size:13.5px">Squad</span><span class="mono" style="font-size:12px;color:rgba(0,0,0,.45)">State · First-class</span></div>
+          <a href="Cricket Onboarding.dc.html" class="btn" style="display:block;padding:14px 0;font-size:13.5px;color:#d64530;font-weight:500">Log out</a>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ PROFILE OVERLAY ============ -->
+    <sc-if value="{{ showProfile }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#f6f5f2">
+      <!-- header -->
+      <div style="flex:none;background:#1a1a1a;color:#f6f5f2;padding:0 24px 22px;position:relative;overflow:hidden">
+        <div style="position:absolute;right:-50px;top:-30px;width:180px;height:180px;border-radius:50%;background:#d64530;opacity:.85"></div>
+        <div class="statusbar" style="color:#f6f5f2;padding-left:0;padding-right:4px"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1">
+          <span class="btn" onClick="{{ goHome }}" style="font-size:18px;color:rgba(255,255,255,.7)">✕</span>
+          <span class="mono btn" onClick="{{ goSettings }}" style="font-size:11px;color:rgba(255,255,255,.7)">⚙ Settings</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:14px;position:relative;z-index:1">
+          <div style="width:64px;height:64px;border-radius:20px;background:#f6f5f2;color:#1a1a1a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;flex:none">AK</div>
+          <div>
+            <div style="font-size:22px;font-weight:700;letter-spacing:-.02em">Arjun Kohli</div>
+            <div class="mono" style="font-size:11px;color:rgba(255,255,255,.65);margin-top:3px">SEAM BOWLER · STATE SQUAD</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll" style="padding:18px 22px 24px">
+        <!-- phase + streak -->
+        <div style="display:flex;gap:12px">
+          <div style="flex:1;background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+            <div style="font-size:10px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">CURRENT PHASE</div>
+            <div style="font-size:16px;font-weight:600;margin-top:5px">Pre-Season</div>
+            <div class="mono" style="font-size:10px;color:rgba(0,0,0,.45);margin-top:2px">Block 2 · wk 3 / 4</div>
+          </div>
+          <div style="flex:1;background:#1a1a1a;color:#fff;border-radius:18px;padding:15px 16px">
+            <div style="font-size:10px;color:rgba(255,255,255,.55);font-weight:600;letter-spacing:.04em">INJURY-FREE</div>
+            <div class="mono" style="font-size:24px;font-weight:600;margin-top:3px">214<span style="font-size:12px;color:rgba(255,255,255,.5)"> days</span></div>
+            <div class="mono" style="font-size:10px;color:#c6f24e;margin-top:1px">▲ personal best</div>
+          </div>
+        </div>
+
+        <!-- personal bests -->
+        <div style="margin:20px 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">PERSONAL BESTS</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ pbs }}" as="p" hint-placeholder-count="4">
+            <div style="background:#fff;border-radius:16px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;align-items:center;gap:14px">
+              <div style="flex:1">
+                <div style="font-size:14px;font-weight:600">{{ p.label }}</div>
+                <div class="mono" style="font-size:10px;color:rgba(0,0,0,.45);margin-top:2px">{{ p.date }}</div>
+                <div style="height:5px;border-radius:3px;background:#eceae6;margin-top:9px;position:relative;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ p.barW }};background:#d64530;border-radius:3px"></span></div>
+              </div>
+              <div style="text-align:right;flex:none">
+                <div class="mono" style="font-size:20px;font-weight:600">{{ p.value }}<span style="font-size:11px;color:rgba(0,0,0,.4)">{{ p.unit }}</span></div>
+                <div class="mono" style="font-size:10px;color:#1f9d55;margin-top:1px">{{ p.delta }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- season totals -->
+        <div style="margin:20px 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">THIS SEASON</div>
+        <div style="background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+          <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #efedea"><span style="font-size:13px;color:rgba(0,0,0,.55)">Sessions completed</span><span class="mono" style="font-size:15px;font-weight:600">86</span></div>
+          <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #efedea"><span style="font-size:13px;color:rgba(0,0,0,.55)">Total load logged</span><span class="mono" style="font-size:15px;font-weight:600">32,400 AU</span></div>
+          <div style="display:flex;justify-content:space-between;padding:13px 0"><span style="font-size:13px;color:rgba(0,0,0,.55)">Avg weekly ACWR</span><span class="mono" style="font-size:15px;font-weight:600;color:#1f9d55">1.06</span></div>
+        </div>
+
+        <div class="btn" onClick="{{ goHome }}" style="background:#1a1a1a;color:#fff;border-radius:16px;padding:15px;text-align:center;font-weight:600;font-size:14px;margin-top:18px">Back to home</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <div class="tabbar">
+      <div class="tab btn" onClick="{{ goHome }}" style="color:{{ homeColor }}"><span class="tab-ico" style="background:{{ homeIco }}"></span>Home</div>
+      <div class="tab btn" onClick="{{ goSession }}" style="color:{{ trainColor }}"><span class="tab-ico" style="background:{{ trainIco }}"></span>Train</div>
+      <div class="tab btn" onClick="{{ goLoad }}" style="color:{{ loadColor }}"><span class="tab-ico" style="background:{{ loadIco }}"></span>Load</div>
+      <div class="tab btn" onClick="{{ goWeek }}" style="color:{{ weekColor }}"><span class="tab-ico" style="background:{{ weekIco }}"></span>Week</div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.data = [
+      { name:'Trap-Bar Deadlift', tag:'STRENGTH', scheme:'4 × 5', cue:'Drive the floor away. Reset each rep — no touch-and-go.', sets:[{reps:'5 reps',load:'100kg'},{reps:'5 reps',load:'100kg'},{reps:'5 reps',load:'105kg'},{reps:'5 reps',load:'105kg'}],
+        muscles:'Glutes · Quads · Traps', tempo:'X-0-2', why:'Max force production for the drive phase in fast bowling and explosive running between wickets.',
+        steps:['Stand centred in the trap bar, feet hip-width.','Hinge to grip handles, chest tall, shins near vertical.','Drive the floor away — push hips and shoulders up together.','Lock out tall, then lower under control to reset.'],
+        faults:['Hips shooting up before the bar moves','Rounding the lower back off the floor'] },
+      { name:'Nordic Curl', tag:'ECCENTRIC', scheme:'3 × 6', cue:'Lower as slowly as you can. Catch and push back up.', sets:[{reps:'6 reps',load:'BW'},{reps:'6 reps',load:'BW'},{reps:'6 reps',load:'BW'}],
+        muscles:'Hamstrings (eccentric)', tempo:'5-0-0', why:'The #1 hamstring-injury reducer for cricketers — builds eccentric strength for sprinting and bowling.',
+        steps:['Kneel tall, ankles anchored under a pad or partner.','Brace glutes and trunk — hips stay extended.','Lower your torso as slowly as you can control.','Catch with your hands, push off, and pull back up.'],
+        faults:['Bending at the hips instead of the knees','Dropping fast once past halfway'] },
+      { name:'Pogo Jumps', tag:'PLYO', scheme:'4 × 10', cue:'Stiff ankles, minimal ground contact. Bounce tall.', sets:[{reps:'10 reps',load:'BW'},{reps:'10 reps',load:'BW'},{reps:'10 reps',load:'BW'},{reps:'10 reps',load:'BW'}],
+        muscles:'Calves · Achilles tendon', tempo:'Fast',  why:'Reactive stiffness for the front-foot block in bowling and the first step in the field.',
+        steps:['Stand tall, arms ready at your sides.','Bounce off the balls of your feet, knees near-locked.','Spend as little time on the ground as possible.','Stay tall — the movement is at the ankle, not the knee.'],
+        faults:['Sinking into a deep knee bend','Long, soft ground contacts'] },
+      { name:'Bulgarian Split Squat', tag:'UNILATERAL', scheme:'3 × 8/side', cue:'Torso tall, knee tracks over toes. Control the descent.', sets:[{reps:'8 / side',load:'24kg'},{reps:'8 / side',load:'24kg'},{reps:'8 / side',load:'24kg'}],
+        muscles:'Quads · Glutes', tempo:'3-0-1', why:'Single-leg strength and balance for asymmetric loads in running, turning and delivery stride.',
+        steps:['Rear foot on the bench, front foot a stride ahead.','Torso tall, weight through the front heel.','Lower until the back knee grazes the floor.','Drive up through the front leg — knee tracks over toes.'],
+        faults:['Front knee caving inward','Leaning too far forward'] },
+      { name:'Box Jump', tag:'POWER', scheme:'4 × 3', cue:'Full extension, soft landing. Step down every rep.', sets:[{reps:'3 reps',load:'60cm'},{reps:'3 reps',load:'60cm'},{reps:'3 reps',load:'60cm'},{reps:'3 reps',load:'60cm'}],
+        muscles:'Glutes · Quads · Calves', tempo:'Explosive', why:'Concentric power expression — the jump that transfers to takeoff speed and vertical reach in the field.',
+        steps:['Stand a short step from the box, hips loaded.','Swing the arms and jump with full triple extension.','Land soft and quiet in an athletic quarter-squat.','Stand tall on the box, then step down each rep.'],
+        faults:['Jumping down off the box (landing impact)','Tucking the knees to fake extra height'] },
+      { name:'Copenhagen Plank', tag:'CORE', scheme:'3 × 20s/side', cue:'Squeeze the top leg. Hips high and level.', sets:[{reps:'20s / side',load:'BW'},{reps:'20s / side',load:'BW'},{reps:'20s / side',load:'BW'}],
+        muscles:'Adductors · Obliques', tempo:'Hold', why:'Groin and lateral-trunk resilience — protects against adductor strains in twisting and lunging.',
+        steps:['Side plank with top foot/shin on the bench.','Bottom leg hangs free beneath.','Lift the hips until the body is one straight line.','Squeeze the top leg down into the bench and hold.'],
+        faults:['Hips sagging toward the floor','Rotating the torso open'] },
+    ];
+    this.inboxData = [
+      { id:'m1', kind:'coach', icon:'C', title:'S&C Coach', time:'8m', body:'Green light — full session today. Great numbers, keep it up.' },
+      { id:'m2', kind:'alert', icon:'▲', title:'Readiness optimal', time:'1h', body:'You scored 84 this morning. Good day to push the power work.' },
+      { id:'m3', kind:'session', icon:'▶', title:'Session reminder', time:'2h', body:'Lower-Body Power at 10:00 — 6 exercises, ~55 min. Fuel up beforehand.' },
+      { id:'m4', kind:'pb', icon:'★', title:'New personal best', time:'2d', body:'Trap-bar deadlift 145kg — up 7.5kg from your last block. Logged to your profile.' },
+      { id:'m5', kind:'load', icon:'≈', title:'Weekly load summary', time:'3d', body:'ACWR held at 1.06 across the week — squarely in the safe zone. Well managed.' },
+    ];
+    this.checkin = [
+      { key:'sleep',    label:'Sleep quality', hint:'poor → great' },
+      { key:'soreness', label:'Muscle soreness', hint:'sore → fresh' },
+      { key:'energy',   label:'Energy',         hint:'flat → firing' },
+      { key:'mood',     label:'Mood',           hint:'low → high' },
+    ];
+    this.weekData = [
+      { letter:'M', date:1, name:'Upper-Body Push', tag:'STRENGTH', load:384, state:'done', note:'Bench, incline DB, landmine press. Strong bar speed throughout.' },
+      { letter:'T', date:2, name:'Speed & Agility', tag:'SPEED', load:300, state:'done', note:'Max-velocity sprints + reactive change of direction on the outfield.' },
+      { letter:'W', date:3, name:'Recovery + Mobility', tag:'RECOVERY', load:90, state:'done', note:'Light spin, hips & thoracic mobility, soft-tissue work. Deliberately easy.' },
+      { letter:'T', date:4, name:'Lower Pull & Trunk', tag:'STRENGTH', load:410, state:'done', note:'RDL, hip thrust, anti-rotation core. Loaded the posterior chain hard.' },
+      { letter:'F', date:5, name:'Nets + Throwing', tag:'SKILL', load:220, state:'done', note:'Batting nets and fielding. Counts toward total load — kept the legs fresh.' },
+      { letter:'S', date:6, name:'Lower-Body Power', tag:'GYM · TODAY', load:0, state:'today', note:'Today\u2019s session. Trap-bar deadlift, Nordic curl, pogo — 6 exercises, ~55 min.' },
+      { letter:'S', date:7, name:'Rest day', tag:'RECOVERY', load:0, state:'rest', note:'Full rest before the block resets on Monday. Sleep, food, hydrate.' },
+    ];
+    this.state = {
+      screen:'home',
+      exIndex:0,
+      weekSel:5,
+      detail:false,
+      read:['m4','m5'],
+      settings:{ sessions:true, load:true, coach:true, achievements:false },
+      units:'metric',
+      devices:{ whoop:true, garmin:false },
+      done: this.data.map(e => e.sets.map(()=>false)),
+      wellness: { sleep:4, soreness:4, energy:4, mood:4 },
+      readiness: 84,
+      checkedIn: false,
+      restLeft: 0,
+    };
+    this.startAt = null;
+    this.timer = null;
+    this.restTimer = null;
+  }
+
+  componentWillUnmount(){ if(this.timer) clearInterval(this.timer); if(this.restTimer) clearInterval(this.restTimer); }
+
+  fmt(s){ const m=Math.floor(s/60); return m+':'+String(s%60).padStart(2,'0'); }
+
+  startRest(secs){
+    if(this.restTimer) clearInterval(this.restTimer);
+    this.setState({ restLeft: secs });
+    this.restTimer = setInterval(()=>{
+      this.setState(st => {
+        const n = st.restLeft - 1;
+        if(n<=0){ clearInterval(this.restTimer); this.restTimer=null; return { restLeft:0 }; }
+        return { restLeft:n };
+      });
+    }, 1000);
+  }
+  stopRest(){ if(this.restTimer){ clearInterval(this.restTimer); this.restTimer=null; } this.setState({ restLeft:0 }); }
+  onRest = () => { if(this.state.restLeft>0){ this.stopRest(); } else { this.startRest(120); } };
+
+  computeReadiness(w){ return Math.round(((w.sleep + w.energy + w.mood + (6 - w.soreness)) / 20) * 100); }
+  setWellness = (key, val) => this.setState(st => ({ wellness: Object.assign({}, st.wellness, { [key]: val }) }));
+  goWellness = () => this.setState({ screen:'wellness' });
+  submitWellness = () => this.setState(st => ({ screen:'home', readiness: this.computeReadiness(st.wellness), checkedIn:true }));
+  goLoad = () => this.setState({ screen:'load' });
+  goWeek = () => this.setState({ screen:'week' });
+  goProfile = () => this.setState({ screen:'profile' });
+  goInbox = () => this.setState({ screen:'inbox' });
+  goSettings = () => this.setState({ screen:'settings' });
+  toggleSetting = (k) => this.setState(st => ({ settings: Object.assign({}, st.settings, { [k]: !st.settings[k] }) }));
+  setUnits = (u) => this.setState({ units:u });
+  toggleDevice = (k) => this.setState(st => ({ devices: Object.assign({}, st.devices, { [k]: !st.devices[k] }) }));
+  readOne = (id) => this.setState(st => ({ read: st.read.includes(id) ? st.read : st.read.concat(id) }));
+  markAllRead = () => this.setState({ read: this.inboxData.map(n=>n.id) });
+  setDay = (i) => this.setState({ weekSel:i });
+  openDetail = () => this.setState({ detail:true });
+  closeDetail = () => this.setState({ detail:false });
+
+  statusFor(r){
+    if(r>=80) return { label:'▲ optimal', color:'#1f9d55', bg:'#e8f5ee', note:'Recovered and ready to train hard today' };
+    if(r>=60) return { label:'● moderate', color:'#b0791a', bg:'#f7efe0', note:'Train, but cap the intensity today' };
+    return { label:'▼ low', color:'#d64530', bg:'#fbeeeb', note:'Prioritise recovery — consider a lighter day' };
+  }
+
+  startClock(){
+    if(!this.startAt){ this.startAt = Date.now(); }
+    if(!this.timer){ this.timer = setInterval(()=>this.forceUpdate(), 1000); }
+  }
+  elapsedLabel(){
+    if(!this.startAt) return '0:00';
+    const s = Math.floor((Date.now()-this.startAt)/1000);
+    const m = Math.floor(s/60); const r = s%60;
+    return m + ':' + String(r).padStart(2,'0');
+  }
+
+  goHome = () => this.setState({ screen:'home' });
+  goSession = () => { this.startClock(); this.setState({ screen:'session' }); };
+  beginFirst = () => {
+    // jump to first exercise with an unfinished set, else first
+    let idx = this.state.done.findIndex(a => a.some(v=>!v));
+    if(idx<0) idx = 0;
+    this.startClock();
+    this.setState({ screen:'exercise', exIndex: idx });
+  };
+  openExercise = (i) => { this.startClock(); this.setState({ screen:'exercise', exIndex:i }); };
+  toggleSet = (exI, setI) => {
+    const turningOn = !this.state.done[exI][setI];
+    this.setState(st => {
+      const done = st.done.map(a=>a.slice());
+      done[exI][setI] = !done[exI][setI];
+      return { done };
+    });
+    if(turningOn) this.startRest(120);
+  };
+  nextOrFinish = () => {
+    const i = this.state.exIndex;
+    if(i < this.data.length-1){ this.setState({ screen:'exercise', exIndex:i+1 }); }
+    else {
+      if(this.timer){ clearInterval(this.timer); this.timer=null; }
+      this.setState({ screen:'complete' });
+    }
+  };
+
+  totalSets(){ return this.data.reduce((n,e)=>n+e.sets.length,0); }
+  doneSetsCount(){ return this.state.done.reduce((n,a)=>n+a.filter(Boolean).length,0); }
+
+  renderVals(){
+    const { screen, exIndex, done } = this.state;
+    const RED='#d64530', GREEN='#1f9d55';
+
+    // session list
+    const exercises = this.data.map((e,i)=>{
+      const d = done[i]; const doneN = d.filter(Boolean).length; const all = doneN===d.length;
+      return {
+        num: i+1, name:e.name, scheme:e.scheme, tag:e.tag,
+        numBg: all ? GREEN : (i===exIndex ? RED : '#f0eee9'),
+        numColor: (all||i===exIndex) ? '#fff' : 'rgba(0,0,0,.55)',
+        status: all ? '✓ done' : (doneN>0 ? doneN+'/'+d.length : e.scheme.split(' ')[0]+' sets'),
+        statusColor: all ? GREEN : 'rgba(0,0,0,.4)',
+        onOpen: () => this.openExercise(i),
+      };
+    });
+
+    // active exercise
+    const cur = this.data[exIndex];
+    const curDone = done[exIndex];
+    const curDoneN = curDone.filter(Boolean).length;
+    const allCur = curDoneN===curDone.length;
+    const lastEx = exIndex===this.data.length-1;
+    const sets = cur.sets.map((s,si)=>{
+      const isDone = curDone[si];
+      const isNext = !isDone && curDone.slice(0,si).every(Boolean);
+      return {
+        n: si+1, reps:s.reps, load:s.load,
+        rowBg: isDone ? '#f2f8f4' : (isNext ? '#fdf3f1' : 'transparent'),
+        numColor: isDone ? GREEN : (isNext ? RED : 'rgba(0,0,0,.4)'),
+        textColor: isDone ? 'rgba(0,0,0,.4)' : '#1a1a1a',
+        check: isDone ? '✓' : '',
+        checkBg: isDone ? GREEN : 'transparent',
+        checkBorder: isDone ? GREEN : '#d9d5cd',
+        onToggle: () => this.toggleSet(exIndex, si),
+      };
+    });
+    const pips = this.data.map((e,i)=>{
+      const a = done[i]; const full = a.every(Boolean);
+      return { color: full ? GREEN : (i===exIndex ? RED : '#e2ded5') };
+    });
+
+    const resting = this.state.restLeft>0;
+    const ex = {
+      num: exIndex+1, total: this.data.length, total2: cur.sets.length,
+      name: cur.name, tag: cur.tag, cue: cur.cue,
+      elapsed: this.elapsedLabel(),
+      sets, pips, doneCount: curDoneN,
+      nextLabel: lastEx ? (allCur ? 'Finish session ✓' : 'Finish session') : 'Next exercise →',
+      nextBg: RED, nextColor:'#fff',
+      onNext: this.nextOrFinish,
+      restTop: resting ? 'RESTING' : 'REST',
+      restTopColor: resting ? RED : 'rgba(0,0,0,.45)',
+      restLabel: resting ? this.fmt(this.state.restLeft) : '2:00',
+      restColor: resting ? RED : '#1a1a1a',
+      restBg: resting ? '#fdf3f1' : '#fff',
+      onRest: this.onRest,
+      muscles: cur.muscles, tempo: cur.tempo,
+      onOpenDetail: this.openDetail,
+    };
+
+    const det = {
+      tag: cur.tag, name: cur.name, muscles: cur.muscles, tempo: cur.tempo, why: cur.why,
+      steps: cur.steps.map((t,i)=>({ n:i+1, text:t })),
+      faults: cur.faults.map(t=>({ text:t })),
+      onClose: this.closeDetail,
+    };
+
+    // wellness check-in
+    const w = this.state.wellness;
+    const checkin = this.checkin.map(m=>{
+      const val = w[m.key];
+      return {
+        label:m.label, hint:m.hint,
+        dots: [1,2,3,4,5].map(n=>({
+          n, onTap:()=>this.setWellness(m.key,n),
+          bg: n<=val ? '#1a1a1a' : '#f0eee9',
+          fg: n<=val ? '#fff' : 'rgba(0,0,0,.35)',
+        })),
+      };
+    });
+    const preview = this.computeReadiness(w);
+    const pStat = this.statusFor(preview);
+
+    // home readiness
+    const hStat = this.statusFor(this.state.readiness);
+
+    // week / history
+    const AMBER='#eab04a';
+    const maxLoad = Math.max.apply(null, this.weekData.map(d=>d.load).concat([432]));
+    const week = this.weekData.map((d,i)=>{
+      const isSel = this.state.weekSel===i;
+      const isToday = d.state==='today';
+      const isRest = d.state==='rest';
+      const h = d.load>0 ? Math.max(8, Math.round(d.load/maxLoad*100)) : 0;
+      let barBg = '#e2ded5', barBorder='none';
+      if(isToday){ barBg='transparent'; barBorder='2px dashed '+RED; }
+      else if(isRest){ barBg='#efedea'; }
+      if(isSel && !isToday && !isRest) barBg = RED;
+      return {
+        letter:d.letter, date:d.date, onTap:()=>this.setDay(i),
+        barH: (isToday? 34 : h)+'%', barBg, barBorder,
+        labelColor: isSel ? '#1a1a1a' : 'rgba(0,0,0,.4)',
+        dateColor: isSel ? '#fff' : (isToday? RED : 'rgba(0,0,0,.6)'),
+        dateBg: isSel ? '#1a1a1a' : (isToday? '#fdf3f1' : 'transparent'),
+      };
+    });
+    const sd = this.weekData[this.state.weekSel];
+    const sdToday = sd.state==='today', sdRest = sd.state==='rest';
+    const dayNames=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const sel = {
+      day: dayNames[this.state.weekSel]+' '+sd.date+' Jul',
+      tag: sd.tag, name: sd.name, note: sd.note,
+      right: sdRest ? 'REST' : (sdToday ? 'PLANNED' : sd.load+' AU'),
+      cardBg: sdToday ? RED : (sdRest ? '#fff' : '#1a1a1a'),
+      cardFg: sdRest ? '#1a1a1a' : '#fff',
+      tagColor: sdRest ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.7)',
+      noteColor: sdRest ? 'rgba(0,0,0,.55)' : 'rgba(255,255,255,.75)',
+    };
+    const weekTotal = this.weekData.reduce((n,d)=>n+d.load,0).toLocaleString();
+    const mkBars = (arr, last)=>arr.map((h,i)=>({ h:h+'%', bg: i===arr.length-1 ? (last||RED) : '#e2ded5' }));
+    const trends = [
+      { label:'CMJ HEIGHT', value:'38', unit:'cm', delta:'▲ +1.2 vs W22', deltaColor:GREEN, bars: mkBars([58,62,60,70,74,82]) },
+      { label:'30M SPRINT', value:'4.11', unit:'s', delta:'▼ -0.03 (faster)', deltaColor:GREEN, bars: mkBars([80,76,78,70,66,60]) },
+      { label:'ACWR', value:'1.11', unit:'', delta:'safe zone', deltaColor:GREEN, bars: mkBars([52,61,44,70,66,72], AMBER) },
+    ];
+
+    // complete stats
+    const doneSets = this.doneSetsCount();
+    const dur = this.elapsedLabel();
+    const minutes = this.startAt ? Math.max(1, Math.round((Date.now()-this.startAt)/60000)) : 54;
+    const load = 8 * (minutes || 54);
+
+    return {
+      isHome: screen==='home', isSession: screen==='session',
+      isExercise: screen==='exercise', isComplete: screen==='complete',
+      isWellness: screen==='wellness', isLoad: screen==='load', isWeek: screen==='week',
+      goHome:this.goHome, goSession:this.goSession, beginFirst:this.beginFirst,
+      goWellness:this.goWellness, goLoad:this.goLoad, goWeek:this.goWeek, goProfile:this.goProfile, goInbox:this.goInbox, markAllRead:this.markAllRead, submitWellness:this.submitWellness,
+      showProfile: screen==='profile',
+      showInbox: screen==='inbox',
+      showSettings: screen==='settings',
+      goSettings:this.goSettings,
+      toggles: [
+        { key:'sessions', label:'Session reminders', hint:'Nudge before scheduled training' },
+        { key:'load', label:'Load & readiness alerts', hint:'ACWR spikes, low readiness days' },
+        { key:'coach', label:'Coach messages', hint:'Direct messages from your S&C coach' },
+        { key:'achievements', label:'Achievements', hint:'PBs and streak milestones' },
+      ].map((t,i,arr)=>{
+        const on = this.state.settings[t.key];
+        return { label:t.label, hint:t.hint, onToggle:()=>this.toggleSetting(t.key),
+          trackBg: on ? '#d64530' : '#e2ded5', knobLeft: on ? '20px' : '2px',
+          border: i===arr.length-1 ? 'transparent' : '#efedea' };
+      }),
+      unitOpts: [
+        { key:'metric', label:'Metric', hint:'KG · CM · KM/H' },
+        { key:'imperial', label:'Imperial', hint:'LB · IN · MPH' },
+      ].map(u=>{
+        const on = this.state.units===u.key;
+        return { label:u.label, hint:u.hint, onSelect:()=>this.setUnits(u.key),
+          bg: on?'#1a1a1a':'#fff', border: on?'#1a1a1a':'#e7e3db',
+          color: on?'#fff':'#1a1a1a', subColor: on?'rgba(255,255,255,.55)':'rgba(0,0,0,.4)' };
+      }),
+      devices: [
+        { key:'whoop', name:'Whoop', glyph:'W' },
+        { key:'garmin', name:'Garmin', glyph:'G' },
+      ].map((d,i,arr)=>{
+        const on = this.state.devices[d.key];
+        return { name:d.name, glyph:d.glyph, onToggle:()=>this.toggleDevice(d.key),
+          iconBg: on ? '#1a1a1a' : '#f0eee9',
+          status: on ? 'Connected · syncing HRV & sleep' : 'Not connected',
+          statusColor: on ? '#1f9d55' : 'rgba(0,0,0,.4)',
+          action: on ? 'Disconnect' : 'Connect',
+          actionColor: on ? 'rgba(0,0,0,.4)' : '#d64530',
+          border: i===arr.length-1 ? 'transparent' : '#efedea' };
+      }),
+      markLabel: this.state.read.length>=this.inboxData.length ? 'All read' : 'Mark all read',
+      inbox: (()=>{ const iconBg={coach:'#1a1a1a',alert:'#e8f5ee',session:'#fdf3f1',pb:'#f7efe0',load:'#eef1f3'};
+        const iconColor={coach:'#fff',alert:'#1f9d55',session:'#d64530',pb:'#c58a1a',load:'#3a7d8c'};
+        return this.inboxData.map(n=>{ const unread=!this.state.read.includes(n.id);
+          return { icon:n.icon, title:n.title, time:n.time, body:n.body,
+            iconBg:iconBg[n.kind], iconColor:iconColor[n.kind],
+            bg: unread?'#fff':'#f0eee9', dot: unread?'#d64530':'transparent',
+            onTap:()=>this.readOne(n.id) }; }); })(),
+      pbs: [
+        { label:'Trap-Bar Deadlift', date:'Set 4 Jul', value:'145', unit:'kg', delta:'▲ +7.5', barW:'88%' },
+        { label:'Counter-Movement Jump', date:'Set 2 Jul', value:'38', unit:'cm', delta:'▲ +1.2', barW:'76%' },
+        { label:'30m Sprint', date:'Set 6 Jul', value:'4.11', unit:'s', delta:'▲ 0.03 faster', barW:'82%' },
+        { label:'Yo-Yo IR1', date:'Set 28 Jun', value:'19.6', unit:'', delta:'▲ +1.1', barW:'70%' },
+      ],
+      week, sel, trends, weekTotal,
+      weekColor: screen==='week' ? RED : 'rgba(0,0,0,.3)',
+      weekIco: screen==='week' ? RED : '#d9d5cd',
+      beginLabel: this.doneSetsCount()>0 ? 'Resume session →' : 'Begin session →',
+      exercises, ex, checkin,
+      det, showDetail: screen==='exercise' && this.state.detail,
+      previewScore: preview, previewColor: pStat.color, previewNote: pStat.label==='▲ optimal' ? 'Optimal — good to push' : (pStat.label==='● moderate' ? 'Moderate — train smart' : 'Low — hold back today'),
+      homeReadiness: this.state.readiness, homeStatus: hStat.label, homeStatusColor: hStat.color, homeStatusBg: hStat.bg, homeReadinessNote: hStat.note,
+      homeSoreness: this.state.checkedIn ? (6 - w.soreness) * 2 : 2,
+      checkinTag: this.state.checkedIn ? 'checked in' : 'tap to check in',
+      done: { duration: dur==='0:00' ? '54:12' : dur, sets: doneSets+' / '+this.totalSets(), load },
+      homeColor: screen==='home' ? RED : 'rgba(0,0,0,.3)',
+      homeIco: screen==='home' ? RED : '#d9d5cd',
+      trainColor: (screen==='session'||screen==='exercise') ? RED : 'rgba(0,0,0,.3)',
+      trainIco: (screen==='session'||screen==='exercise') ? RED : '#d9d5cd',
+      loadColor: screen==='load' ? RED : 'rgba(0,0,0,.3)',
+      loadIco: screen==='load' ? RED : '#d9d5cd',
+    };
+  }
+}
+</script>
+</body>
+</html>

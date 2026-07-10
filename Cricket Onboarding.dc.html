@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#e9e7e1;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 0}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .cap{font:500 12px 'IBM Plex Mono',monospace;color:rgba(0,0,0,.4);letter-spacing:.04em;margin-bottom:18px}
+  .phone{width:352px;border-radius:46px;padding:11px;background:#1a1a1a;box-shadow:0 40px 80px -30px rgba(0,0,0,.5),0 10px 24px -10px rgba(0,0,0,.3)}
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:27px;border-radius:16px;background:#1a1a1a;z-index:20}
+  .screen{border-radius:35px;overflow:hidden;position:relative;height:724px;display:flex;flex-direction:column;background:#f6f5f2;color:#1a1a1a}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:15px 28px 6px;font:600 13px 'Space Grotesk',sans-serif;flex:none;z-index:10}
+  .batt{border:1.5px solid currentColor;border-radius:3px;width:20px;height:11px;display:inline-block;position:relative}
+  .batt::after{content:"";position:absolute;top:1.5px;bottom:1.5px;left:1.5px;right:6px;background:currentColor;border-radius:1px}
+  .scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+  .scroll::-webkit-scrollbar{width:0}
+  .btn{cursor:pointer;user-select:none;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+  .btn:active{transform:scale(.98)}
+</style>
+</helmet>
+
+<div class="cap">CRICKET S&amp;C · ONBOARDING · TAP TO INTERACT</div>
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+
+    <!-- ============ WELCOME ============ -->
+    <sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;flex-direction:column;background:#1a1a1a;color:#f6f5f2;position:relative;overflow:hidden">
+      <div style="position:absolute;right:-70px;top:-40px;width:260px;height:260px;border-radius:50%;background:#d64530;opacity:.9"></div>
+      <div style="position:absolute;right:70px;top:150px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,.15)"></div>
+      <div class="statusbar" style="color:#f6f5f2"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:34px 30px 30px;position:relative">
+        <div class="mono" style="font-size:12px;letter-spacing:.14em;color:#d64530;font-weight:600">CRICKET S&amp;C</div>
+        <div style="font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:14px 0 16px">Train for the<br>long game.</div>
+        <div style="font-size:14px;color:rgba(246,245,242,.7);line-height:1.5;max-width:270px">Strength, power and workload management built around the cricket season — and your body.</div>
+        <div class="btn" onClick="{{ next }}" style="background:#d64530;color:#fff;border-radius:18px;padding:17px;text-align:center;font-weight:600;font-size:15px;margin-top:30px">Get started</div>
+        <div class="btn" onClick="{{ openSignin }}" style="text-align:center;font-size:12.5px;color:rgba(246,245,242,.55);margin-top:16px">Already have an account? <span style="color:#f6f5f2;font-weight:500;text-decoration:underline;text-underline-offset:3px">Log in</span></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ SIGN IN ============ -->
+    <sc-if value="{{ isSignin }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:1;display:flex;flex-direction:column;background:#f6f5f2;color:#1a1a1a">
+      <div class="statusbar" style="color:#1a1a1a"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+      <div style="padding:6px 30px 0"><span class="btn" onClick="{{ backToWelcome }}" style="font-size:18px;color:rgba(0,0,0,.5)">←</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 30px 40px">
+        <div class="mono" style="font-size:12px;letter-spacing:.14em;color:#d64530;font-weight:600">WELCOME BACK</div>
+        <div style="font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:12px 0 26px">Log in to<br>your training.</div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="btn" onClick="{{ focusEmail }}" style="background:#fff;border:1.5px solid {{ emailBorder }};border-radius:15px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+            <div style="font-size:10px;font-weight:600;letter-spacing:.04em;color:rgba(0,0,0,.45)">EMAIL</div>
+            <div class="mono" style="font-size:14px;margin-top:4px;color:{{ emailColor }}">{{ emailText }}<span style="color:#d64530">{{ emailCaret }}</span></div>
+          </div>
+          <div class="btn" onClick="{{ focusPass }}" style="background:#fff;border:1.5px solid {{ passBorder }};border-radius:15px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+            <div style="font-size:10px;font-weight:600;letter-spacing:.04em;color:rgba(0,0,0,.45)">PASSWORD</div>
+            <div class="mono" style="font-size:14px;margin-top:4px;color:{{ passColor }}">{{ passText }}<span style="color:#d64530">{{ passCaret }}</span></div>
+          </div>
+        </div>
+
+        <div style="text-align:right;font-size:12px;color:rgba(0,0,0,.5);margin-top:12px">Forgot password?</div>
+
+        <a class="btn" href="Cricket Session Flow.dc.html" style="display:block;background:#1a1a1a;color:#fff;border-radius:16px;padding:16px;text-align:center;font-weight:600;font-size:15px;margin-top:22px">Log in →</a>
+
+        <!-- keypad hint row -->
+        <div style="display:flex;align-items:center;gap:12px;margin-top:22px">
+          <span style="flex:1;height:1px;background:#e2ded5"></span>
+          <span class="mono" style="font-size:10px;color:rgba(0,0,0,.4)">OR</span>
+          <span style="flex:1;height:1px;background:#e2ded5"></span>
+        </div>
+        <div class="btn" onClick="{{ backToWelcome }}" style="border:1.5px solid #d9d5cd;border-radius:16px;padding:15px;text-align:center;font-weight:500;font-size:14px;margin-top:18px">Create a new account</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ STEP SCREENS (shared chrome) ============ -->
+    <sc-if value="{{ inSteps }}" hint-placeholder-val="{{ false }}">
+    <div class="statusbar" style="color:#1a1a1a"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+    <div style="padding:6px 24px 0;flex:none">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+        <span class="btn mono" onClick="{{ back }}" style="font-size:18px;color:rgba(0,0,0,.5);width:20px">←</span>
+        <div style="flex:1;display:flex;gap:6px">
+          <sc-for list="{{ segs }}" as="s" hint-placeholder-count="5">
+            <span style="flex:1;height:4px;border-radius:2px;background:{{ s.color }}"></span>
+          </sc-for>
+        </div>
+        <span class="mono" style="font-size:11px;color:rgba(0,0,0,.4)">{{ stepLabel }}</span>
+      </div>
+    </div>
+
+    <div class="scroll" style="padding:8px 24px 20px">
+
+      <!-- STEP 1: ROLE -->
+      <sc-if value="{{ isRole }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#d64530">YOUR GAME</div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.02em;margin:5px 0 4px">What's your role?</div>
+        <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin-bottom:18px">We'll tailor the load model to your demands on the pitch.</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+            <div class="btn" onClick="{{ r.onSelect }}" style="background:{{ r.bg }};border:1.5px solid {{ r.border }};border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:14px">
+              <div style="flex:1"><div style="font-size:15px;font-weight:600;color:{{ r.titleColor }}">{{ r.name }}</div><div style="font-size:11.5px;color:{{ r.descColor }};margin-top:2px">{{ r.desc }}</div></div>
+              <span style="width:22px;height:22px;border-radius:50%;border:2px solid {{ r.dotBorder }};background:{{ r.dotBg }};display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px">{{ r.check }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- STEP 2: LEVEL + FORMAT -->
+      <sc-if value="{{ isFormat }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#d64530">CONTEXT</div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.02em;margin:5px 0 4px">Where &amp; what<br>do you play?</div>
+        <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin:6px 0 20px">Sets the volume ceiling and how aggressively we periodise.</div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5);margin-bottom:10px">LEVEL</div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:22px">
+          <sc-for list="{{ levels }}" as="l" hint-placeholder-count="3">
+            <div class="btn" onClick="{{ l.onSelect }}" style="background:{{ l.bg }};border:1.5px solid {{ l.border }};border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:14px;font-weight:500;color:{{ l.titleColor }}">{{ l.name }}</span>
+              <span class="mono" style="font-size:11px;color:{{ l.descColor }}">{{ l.desc }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(0,0,0,.5);margin-bottom:10px">PRIMARY FORMAT</div>
+        <div style="display:flex;gap:9px">
+          <sc-for list="{{ formats }}" as="f" hint-placeholder-count="3">
+            <div class="btn" onClick="{{ f.onSelect }}" style="flex:1;background:{{ f.bg }};border:1.5px solid {{ f.border }};border-radius:14px;padding:15px 8px;text-align:center">
+              <div style="font-size:15px;font-weight:600;color:{{ f.titleColor }}">{{ f.name }}</div>
+              <div class="mono" style="font-size:9.5px;color:{{ f.descColor }};margin-top:3px">{{ f.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- STEP 3: GOALS -->
+      <sc-if value="{{ isGoals }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#d64530">FOCUS · PICK UP TO 3</div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.02em;margin:5px 0 4px">What are we<br>building?</div>
+        <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin:6px 0 18px">{{ goalsCountLabel }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:9px">
+          <sc-for list="{{ goals }}" as="g" hint-placeholder-count="6">
+            <div class="btn" onClick="{{ g.onToggle }}" style="background:{{ g.bg }};border:1.5px solid {{ g.border }};border-radius:26px;padding:12px 17px;display:flex;align-items:center;gap:8px">
+              <span style="font-size:13.5px;font-weight:500;color:{{ g.titleColor }}">{{ g.name }}</span>
+              <span style="font-size:12px;color:{{ g.titleColor }}">{{ g.mark }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- STEP 4: BASELINE -->
+      <sc-if value="{{ isBaseline }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#d64530">BASELINE · OPTIONAL</div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.02em;margin:5px 0 4px">Your starting<br>numbers</div>
+        <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin:6px 0 18px">We track progress against these. Adjust now or test later in the app.</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ baseline }}" as="b" hint-placeholder-count="3">
+            <div style="background:#fff;border-radius:16px;padding:15px 16px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;align-items:center;gap:12px">
+              <div style="flex:1"><div style="font-size:14px;font-weight:600">{{ b.label }}</div><div class="mono" style="font-size:10.5px;color:rgba(0,0,0,.45);margin-top:2px">{{ b.hint }}</div></div>
+              <span class="btn" onClick="{{ b.onMinus }}" style="width:34px;height:34px;border-radius:11px;background:#f0eee9;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:rgba(0,0,0,.6)">−</span>
+              <div class="mono" style="width:66px;text-align:center;font-size:17px;font-weight:600">{{ b.value }}<span style="font-size:10px;color:rgba(0,0,0,.4)">{{ b.unit }}</span></div>
+              <span class="btn" onClick="{{ b.onPlus }}" style="width:34px;height:34px;border-radius:11px;background:#d64530;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#fff">+</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- STEP 5: SUMMARY -->
+      <sc-if value="{{ isSummary }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;margin:8px 0 4px">
+          <div style="width:70px;height:70px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px">✓</div>
+          <div style="font-size:26px;font-weight:700;letter-spacing:-.02em">You're all set</div>
+          <div style="font-size:12.5px;color:rgba(0,0,0,.5);margin-top:4px">Your first block is ready to go.</div>
+        </div>
+        <div style="background:#fff;border-radius:20px;padding:6px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:20px">
+          <sc-for list="{{ summary }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid {{ s.border }}"><span style="font-size:12.5px;color:rgba(0,0,0,.5)">{{ s.k }}</span><span class="mono" style="font-size:13px;font-weight:600;text-align:right;max-width:180px">{{ s.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="background:#d64530;color:#fff;border-radius:18px;padding:16px 20px;margin-top:16px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;opacity:.85">FIRST SESSION · TODAY</div>
+          <div style="font-size:18px;font-weight:600;margin-top:3px">Lower-Body Power</div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 24px 24px;background:linear-gradient(to top,#f6f5f2 60%,rgba(246,245,242,0))">
+      <sc-if value="{{ showEnter }}" hint-placeholder-val="{{ false }}">
+        <a class="btn" href="Cricket Session Flow.dc.html" style="display:block;background:#1a1a1a;color:#fff;border-radius:18px;padding:17px;text-align:center;font-weight:600;font-size:15px">Enter the app →</a>
+      </sc-if>
+      <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}">
+        <div class="btn" onClick="{{ next }}" style="background:{{ nextBg }};color:{{ nextColor }};border-radius:18px;padding:17px;text-align:center;font-weight:600;font-size:15px">{{ nextLabel }}</div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.roleData = [
+      { key:'batter', name:'Batter', desc:'Rotational power, repeat sprints' },
+      { key:'seam', name:'Seam bowler', desc:'High-force, high-impact loading' },
+      { key:'spin', name:'Spin bowler', desc:'Control, durability, volume' },
+      { key:'allround', name:'All-rounder', desc:'Both worlds — manage total load' },
+      { key:'keeper', name:'Wicket-keeper', desc:'Squats, reactions, endurance' },
+    ];
+    this.levelData = [
+      { key:'club', name:'Club', desc:'weekend cricket' },
+      { key:'state', name:'State / First-class', desc:'full domestic season' },
+      { key:'intl', name:'International', desc:'year-round' },
+    ];
+    this.formatData = [
+      { key:'t20', name:'T20', desc:'EXPLOSIVE' },
+      { key:'odi', name:'ODI', desc:'REPEAT EFFORT' },
+      { key:'test', name:'Multi-day', desc:'DURABILITY' },
+    ];
+    this.goalData = [
+      { key:'power', name:'Pace & power' },
+      { key:'speed', name:'Sprint speed' },
+      { key:'endurance', name:'Bowling endurance' },
+      { key:'cod', name:'Change of direction' },
+      { key:'injury', name:'Injury resilience' },
+      { key:'core', name:'Core & trunk' },
+    ];
+    this.baseData = [
+      { key:'cmj', label:'Counter-movement jump', hint:'vertical power', unit:'cm', step:0.5, min:20, max:60 },
+      { key:'sprint', label:'30m sprint', hint:'linear speed', unit:'s', step:0.01, min:3.5, max:6, dp:2 },
+      { key:'yoyo', label:'Yo-Yo IR1', hint:'aerobic capacity', unit:'', step:0.1, min:12, max:23, dp:1 },
+    ];
+    this.state = {
+      step: 0, // 0 welcome, 1 role, 2 format, 3 goals, 4 baseline, 5 summary
+      role:'seam', level:'state', format:'t20',
+      goals:['power','speed'],
+      base:{ cmj:34, sprint:4.20, yoyo:18.5 },
+      signin:false, focus:null, email:'', pass:'',
+    };
+  }
+
+  openSignin = () => this.setState({ signin:true, focus:null });
+  backToWelcome = () => this.setState({ signin:false, focus:null, email:'', pass:'' });
+  focusEmail = () => this.setState({ focus:'email', email:'arjun.kohli@email.com' });
+  focusPass = () => this.setState({ focus:'pass', pass:'•••••••••' });
+
+  next = () => this.setState(st => {
+    if(st.step===3 && st.goals.length<1) return {};
+    return { step: Math.min(5, st.step+1) };
+  });
+  back = () => this.setState(st => ({ step: Math.max(0, st.step-1) }));
+  setRole = (k) => this.setState({ role:k });
+  setLevel = (k) => this.setState({ level:k });
+  setFormat = (k) => this.setState({ format:k });
+  toggleGoal = (k) => this.setState(st => {
+    const has = st.goals.includes(k);
+    if(has) return { goals: st.goals.filter(g=>g!==k) };
+    if(st.goals.length>=3) return {};
+    return { goals: st.goals.concat(k) };
+  });
+  adjust = (key, dir) => this.setState(st => {
+    const meta = this.baseData.find(b=>b.key===key);
+    let v = st.base[key] + dir*meta.step;
+    v = Math.max(meta.min, Math.min(meta.max, v));
+    return { base: Object.assign({}, st.base, { [key]: v }) };
+  });
+  fmtNum(v, dp){ return dp ? v.toFixed(dp) : (Math.round(v*2)/2).toString(); }
+
+  renderVals(){
+    const st = this.state;
+    const RED='#d64530', DARK='#1a1a1a';
+    const sel = (on)=>({ bg: on?'#fdf3f1':'#fff', border: on?RED:'#e7e3db', titleColor: on?DARK:'#1a1a1a', descColor: on?'rgba(214,69,48,.75)':'rgba(0,0,0,.45)' });
+
+    const roles = this.roleData.map(r=>{
+      const on = st.role===r.key; const s=sel(on);
+      return Object.assign({ name:r.name, desc:r.desc, onSelect:()=>this.setRole(r.key),
+        dotBorder: on?RED:'#d9d5cd', dotBg: on?RED:'transparent', check: on?'✓':'' }, s);
+    });
+    const levels = this.levelData.map(l=>{
+      const on = st.level===l.key; const s=sel(on);
+      return Object.assign({ name:l.name, desc:l.desc, onSelect:()=>this.setLevel(l.key) }, s);
+    });
+    const formats = this.formatData.map(f=>{
+      const on = st.format===f.key; const s=sel(on);
+      return Object.assign({ name:f.name, desc:f.desc, onSelect:()=>this.setFormat(f.key) }, s);
+    });
+    const goals = this.goalData.map(g=>{
+      const on = st.goals.includes(g.key);
+      return { name:g.name, onToggle:()=>this.toggleGoal(g.key),
+        bg: on?RED:'#fff', border: on?RED:'#e7e3db',
+        titleColor: on?'#fff':'#1a1a1a', mark: on?'✓':'+' };
+    });
+    const baseline = this.baseData.map(b=>({
+      label:b.label, hint:b.hint, unit:b.unit,
+      value: this.fmtNum(st.base[b.key], b.dp),
+      onMinus:()=>this.adjust(b.key,-1), onPlus:()=>this.adjust(b.key,1),
+    }));
+
+    // summary values
+    const roleName = (this.roleData.find(r=>r.key===st.role)||{}).name;
+    const levelName = (this.levelData.find(l=>l.key===st.level)||{}).name;
+    const formatName = (this.formatData.find(f=>f.key===st.format)||{}).name;
+    const goalNames = st.goals.map(k=>(this.goalData.find(g=>g.key===k)||{}).name).join(', ');
+    const summary = [
+      { k:'Role', v: roleName, border:'#efedea' },
+      { k:'Level · Format', v: levelName+' · '+formatName, border:'#efedea' },
+      { k:'Focus', v: goalNames || '—', border:'#efedea' },
+      { k:'Baseline', v: 'CMJ '+this.fmtNum(st.base.cmj)+'cm · '+this.fmtNum(st.base.sprint,2)+'s', border:'transparent' },
+    ];
+
+    // step chrome
+    const segs = [1,2,3,4,5].map(i=>({ color: i<=st.step ? RED : '#e2ded5' }));
+    const goalsOk = st.goals.length>=1;
+
+    return {
+      isWelcome: st.step===0 && !st.signin,
+      isSignin: st.step===0 && st.signin,
+      openSignin:this.openSignin, backToWelcome:this.backToWelcome,
+      focusEmail:this.focusEmail, focusPass:this.focusPass,
+      emailText: st.email || (st.focus==='email'?'':'you@email.com'),
+      emailColor: st.email ? '#1a1a1a' : 'rgba(0,0,0,.35)',
+      emailBorder: st.focus==='email' ? '#d64530' : '#e7e3db',
+      emailCaret: st.focus==='email' ? '▏' : '',
+      passText: st.pass || (st.focus==='pass'?'':'••••••••'),
+      passColor: st.pass ? '#1a1a1a' : 'rgba(0,0,0,.3)',
+      passBorder: st.focus==='pass' ? '#d64530' : '#e7e3db',
+      passCaret: st.focus==='pass' ? '▏' : '',
+      inSteps: st.step>=1,
+      isRole: st.step===1, isFormat: st.step===2, isGoals: st.step===3,
+      isBaseline: st.step===4, isSummary: st.step===5,
+      next:this.next, back:this.back,
+      roles, levels, formats, goals, baseline, summary, segs,
+      stepLabel: st.step>=1 && st.step<=5 ? st.step+' / 5' : '',
+      goalsCountLabel: st.goals.length===0 ? 'Choose at least one to continue.' : st.goals.length+' selected'+(st.goals.length>=3?' · max reached':''),
+      showEnter: st.step===5,
+      showNext: st.step>=1 && st.step<5,
+      nextLabel: st.step===3 && !goalsOk ? 'Pick a focus to continue' : (st.step===4 ? 'Review' : 'Continue'),
+      nextBg: (st.step===3 && !goalsOk) ? '#e2ded5' : RED,
+      nextColor: (st.step===3 && !goalsOk) ? 'rgba(0,0,0,.4)' : '#fff',
+    };
+  }
+}
+</script>
+</body>
+</html>

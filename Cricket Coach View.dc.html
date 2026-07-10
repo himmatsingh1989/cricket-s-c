@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#e9e7e1;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 0}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .cap{font:500 12px 'IBM Plex Mono',monospace;color:rgba(0,0,0,.4);letter-spacing:.04em;margin-bottom:18px}
+  .phone{width:352px;border-radius:46px;padding:11px;background:#1a1a1a;box-shadow:0 40px 80px -30px rgba(0,0,0,.5),0 10px 24px -10px rgba(0,0,0,.3)}
+  .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:27px;border-radius:16px;background:#1a1a1a;z-index:20}
+  .screen{border-radius:35px;overflow:hidden;position:relative;height:724px;display:flex;flex-direction:column;background:#f6f5f2;color:#1a1a1a}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:15px 28px 6px;font:600 13px 'Space Grotesk',sans-serif;flex:none}
+  .batt{border:1.5px solid currentColor;border-radius:3px;width:20px;height:11px;display:inline-block;position:relative}
+  .batt::after{content:"";position:absolute;top:1.5px;bottom:1.5px;left:1.5px;right:6px;background:currentColor;border-radius:1px}
+  .scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+  .scroll::-webkit-scrollbar{width:0}
+  .btn{cursor:pointer;user-select:none;transition:transform .12s ease,background .15s ease}
+  .btn:active{transform:scale(.98)}
+</style>
+</helmet>
+
+<div class="cap">CRICKET S&amp;C · COACH VIEW · TAP TO INTERACT</div>
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="statusbar" style="color:#1a1a1a"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+
+    <sc-if value="{{ isSquad }}" hint-placeholder-val="{{ true }}">
+    <div class="scroll" style="padding:8px 22px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin:10px 0 20px">
+        <div>
+          <div class="mono" style="font-size:12px;color:rgba(0,0,0,.45)">SAT · 6 JUL · WK 27</div>
+          <div style="font-size:23px;font-weight:600;margin-top:3px">Squad status</div>
+        </div>
+        <div style="width:42px;height:42px;border-radius:12px;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">S&amp;C</div>
+      </div>
+
+      <!-- flag summary -->
+      <div style="display:flex;gap:10px;margin-bottom:18px">
+        <div class="btn" onClick="{{ onAll }}" style="flex:1;background:{{ allBg }};border:1.5px solid {{ allBorder }};border-radius:16px;padding:13px 6px;text-align:center">
+          <div class="mono" style="font-size:22px;font-weight:600;color:{{ allNumColor }}">{{ total }}</div>
+          <div style="font-size:9.5px;color:rgba(0,0,0,.5);font-weight:600;letter-spacing:.03em;margin-top:2px">SQUAD</div>
+        </div>
+        <div class="btn" onClick="{{ onGreen }}" style="flex:1;background:{{ greenBg }};border:1.5px solid {{ greenBorder }};border-radius:16px;padding:13px 6px;text-align:center">
+          <div class="mono" style="font-size:22px;font-weight:600;color:#1f9d55">{{ nGreen }}</div>
+          <div style="font-size:9.5px;color:rgba(0,0,0,.5);font-weight:600;letter-spacing:.03em;margin-top:2px">READY</div>
+        </div>
+        <div class="btn" onClick="{{ onAmber }}" style="flex:1;background:{{ amberBg }};border:1.5px solid {{ amberBorder }};border-radius:16px;padding:13px 6px;text-align:center">
+          <div class="mono" style="font-size:22px;font-weight:600;color:#c58a1a">{{ nAmber }}</div>
+          <div style="font-size:9.5px;color:rgba(0,0,0,.5);font-weight:600;letter-spacing:.03em;margin-top:2px">MONITOR</div>
+        </div>
+        <div class="btn" onClick="{{ onRed }}" style="flex:1;background:{{ redBg }};border:1.5px solid {{ redBorder }};border-radius:16px;padding:13px 6px;text-align:center">
+          <div class="mono" style="font-size:22px;font-weight:600;color:#d64530">{{ nRed }}</div>
+          <div style="font-size:9.5px;color:rgba(0,0,0,.5);font-weight:600;letter-spacing:.03em;margin-top:2px">FLAGGED</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+        <span style="font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">{{ listTitle }}</span>
+        <span class="mono" style="font-size:11px;color:rgba(0,0,0,.4)">SORTED BY RISK</span>
+      </div>
+
+      <!-- player list -->
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <sc-for list="{{ players }}" as="p" hint-placeholder-count="6">
+          <div class="btn" onClick="{{ p.onTap }}" style="background:#fff;border-radius:16px;padding:13px 15px;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;align-items:center;gap:13px;border-left:4px solid {{ p.flag }}">
+            <div style="width:40px;height:40px;border-radius:12px;background:{{ p.avBg }};color:{{ p.avColor }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none">{{ p.initials }}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:7px"><span style="font-size:14.5px;font-weight:600">{{ p.name }}</span><span class="mono" style="font-size:9px;color:rgba(0,0,0,.4)">{{ p.role }}</span></div>
+              <div class="mono" style="font-size:10.5px;color:{{ p.noteColor }};margin-top:2px">{{ p.note }}</div>
+            </div>
+            <div style="text-align:right;flex:none">
+              <div class="mono" style="font-size:18px;font-weight:600;color:{{ p.flag }}">{{ p.readiness }}</div>
+              <div class="mono" style="font-size:9px;color:rgba(0,0,0,.4);margin-top:1px">ACWR {{ p.acwr }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ WEEK PLANNER TAB ============ -->
+    <sc-if value="{{ isPlanner }}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="padding:8px 22px 22px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin:10px 0 20px">
+        <div>
+          <div class="mono" style="font-size:12px;color:rgba(0,0,0,.45)">WEEK 27 · PRE-SEASON</div>
+          <div style="font-size:23px;font-weight:600;margin-top:3px">Squad plan</div>
+        </div>
+        <div style="text-align:right">
+          <div class="mono" style="font-size:22px;font-weight:600">{{ weekLoad }}</div>
+          <div style="font-size:9.5px;color:rgba(0,0,0,.45)">AVG AU / ATHLETE</div>
+        </div>
+      </div>
+
+      <!-- day columns -->
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <sc-for list="{{ planner }}" as="d" hint-placeholder-count="7">
+          <div class="btn" onClick="{{ d.onTap }}" style="background:{{ d.cardBg }};border:1.5px solid {{ d.cardBorder }};border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:14px">
+            <div style="width:44px;flex:none;text-align:center">
+              <div style="font-size:10px;font-weight:600;color:{{ d.dowColor }}">{{ d.dow }}</div>
+              <div class="mono" style="font-size:19px;font-weight:600;color:{{ d.dateColor }};margin-top:1px">{{ d.date }}</div>
+            </div>
+            <div style="width:1px;align-self:stretch;background:{{ d.divider }}"></div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:{{ d.titleColor }}">{{ d.session }}</div>
+              <div class="mono" style="font-size:10px;color:{{ d.subColor }};margin-top:2px">{{ d.sub }}</div>
+              <!-- load bar -->
+              <div style="height:5px;border-radius:3px;background:{{ d.trackBg }};margin-top:8px;position:relative;overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:{{ d.loadW }};background:{{ d.loadColor }};border-radius:3px"></span></div>
+            </div>
+            <div style="flex:none;text-align:right">
+              <div class="mono" style="font-size:13px;font-weight:600;color:{{ d.loadColor }}">{{ d.load }}</div>
+              <div class="mono" style="font-size:9px;color:rgba(0,0,0,.4);margin-top:1px">{{ d.flags }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- selected day roster -->
+      <div style="margin:18px 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:rgba(0,0,0,.5)">{{ dayTitle }} · WHO'S IN</div>
+      <div style="background:#fff;border-radius:18px;padding:6px 18px;box-shadow:0 1px 2px rgba(0,0,0,.05)">
+        <sc-for list="{{ roster }}" as="r" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid {{ r.border }}">
+            <span style="width:8px;height:8px;border-radius:50%;background:{{ r.flag }};flex:none"></span>
+            <span style="flex:1;font-size:13.5px;font-weight:500">{{ r.name }}</span>
+            <span class="mono" style="font-size:11px;color:{{ r.statusColor }}">{{ r.plan }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="flex:none;display:flex;gap:8px;padding:10px 18px 22px;background:#fff;border-top:1px solid #efedea">
+      <div class="btn" onClick="{{ goSquad }}" style="flex:1;background:{{ squadTabBg }};border-radius:14px;padding:11px;text-align:center;font-size:13px;font-weight:600;color:{{ squadTabColor }}">Squad</div>
+      <div class="btn" onClick="{{ goPlanner }}" style="flex:1;background:{{ plannerTabBg }};border-radius:14px;padding:11px;text-align:center;font-size:13px;font-weight:600;color:{{ plannerTabColor }}">Planner</div>
+    </div>
+
+    <!-- ============ PLAYER DETAIL SHEET ============ -->
+    <sc-if value="{{ showSheet }}" hint-placeholder-val="{{ false }}">
+    <div class="btn" onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:25;background:rgba(20,20,20,.4)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:26;background:#f6f5f2;border-radius:26px 26px 0 0;padding:10px 24px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.2)">
+      <div style="width:38px;height:4px;border-radius:2px;background:#d9d5cd;margin:2px auto 16px"></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <div style="width:52px;height:52px;border-radius:14px;background:{{ sheet.avBg }};color:{{ sheet.avColor }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px">{{ sheet.initials }}</div>
+        <div style="flex:1">
+          <div style="font-size:19px;font-weight:700;letter-spacing:-.01em">{{ sheet.name }}</div>
+          <div class="mono" style="font-size:11px;color:rgba(0,0,0,.5);margin-top:2px">{{ sheet.roleFull }}</div>
+        </div>
+        <div class="mono" style="font-size:11px;color:{{ sheet.flag }};background:{{ sheet.flagBg }};padding:5px 11px;border-radius:20px;font-weight:600">{{ sheet.status }}</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:14px">
+        <div style="flex:1;background:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)"><div style="font-size:9.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">READINESS</div><div class="mono" style="font-size:22px;font-weight:600;margin-top:3px;color:{{ sheet.flag }}">{{ sheet.readiness }}</div></div>
+        <div style="flex:1;background:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)"><div style="font-size:9.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">ACWR</div><div class="mono" style="font-size:22px;font-weight:600;margin-top:3px;color:{{ sheet.flag }}">{{ sheet.acwr }}</div></div>
+        <div style="flex:1;background:#fff;border-radius:14px;padding:13px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)"><div style="font-size:9.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.04em">BALLS 7D</div><div class="mono" style="font-size:22px;font-weight:600;margin-top:3px">{{ sheet.balls }}</div></div>
+      </div>
+
+      <div style="background:{{ sheet.recBg }};border-left:3px solid {{ sheet.flag }};border-radius:0 12px 12px 0;padding:13px 16px;margin-bottom:18px">
+        <div class="mono" style="font-size:10px;font-weight:600;letter-spacing:.05em;color:{{ sheet.flag }};margin-bottom:4px">RECOMMENDATION</div>
+        <div style="font-size:12.5px;color:rgba(0,0,0,.72);line-height:1.5">{{ sheet.rec }}</div>
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <div class="btn" onClick="{{ closeSheet }}" style="flex:1;border:1.5px solid #d9d5cd;border-radius:15px;padding:14px;text-align:center;font-weight:500;font-size:14px">Close</div>
+        <div class="btn" onClick="{{ openCompose }}" style="flex:1;background:#1a1a1a;color:#fff;border-radius:15px;padding:14px;text-align:center;font-weight:600;font-size:14px">Message athlete</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ MESSAGE COMPOSER ============ -->
+    <sc-if value="{{ showCompose }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:#f6f5f2">
+      <div class="statusbar" style="color:#1a1a1a"><span class="mono">9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="font-size:11px">▪▪▪</span><span style="font-size:11px">◗</span><span class="batt"></span></span></div>
+      <div style="display:flex;align-items:center;gap:13px;padding:6px 22px 14px;border-bottom:1px solid #e7e3db">
+        <span class="btn" onClick="{{ closeCompose }}" style="font-size:18px;color:rgba(0,0,0,.5)">←</span>
+        <div style="width:38px;height:38px;border-radius:11px;background:{{ compose.avBg }};color:{{ compose.avColor }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px">{{ compose.initials }}</div>
+        <div style="flex:1"><div style="font-size:15px;font-weight:600">{{ compose.name }}</div><div class="mono" style="font-size:10px;color:{{ compose.flag }}">{{ compose.status }} · {{ compose.roleFull }}</div></div>
+      </div>
+
+      <div class="scroll" style="padding:16px 22px 12px;display:flex;flex-direction:column;justify-content:flex-end">
+        <!-- context bubble from system -->
+        <div style="align-self:center;background:#eceae6;border-radius:20px;padding:6px 14px;margin-bottom:16px"><span class="mono" style="font-size:10px;color:rgba(0,0,0,.5)">TODAY · 9:41</span></div>
+        <div style="background:#e8eef0;border-radius:16px 16px 16px 4px;padding:12px 15px;max-width:82%;align-self:flex-start">
+          <div class="mono" style="font-size:9.5px;color:#3a7d8c;font-weight:600;letter-spacing:.04em;margin-bottom:4px">AUTO · LOAD ALERT</div>
+          <div style="font-size:13px;line-height:1.5;color:#1a1a1a">{{ compose.alert }}</div>
+        </div>
+
+        <sc-if value="{{ compose.hasDraft }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#d64530;color:#fff;border-radius:16px 16px 4px 16px;padding:12px 15px;max-width:82%;align-self:flex-end;margin-top:12px">
+            <div style="font-size:13px;line-height:1.5">{{ compose.draft }}</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- quick templates -->
+      <div style="padding:6px 22px 0">
+        <div class="mono" style="font-size:9.5px;color:rgba(0,0,0,.45);font-weight:600;letter-spacing:.05em;margin-bottom:9px">QUICK REPLIES · TAP TO INSERT</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          <sc-for list="{{ compose.templates }}" as="t" hint-placeholder-count="3">
+            <div class="btn" onClick="{{ t.onTap }}" style="background:{{ t.bg }};border:1.5px solid {{ t.border }};border-radius:22px;padding:9px 14px;font-size:12px;font-weight:500;color:{{ t.color }}">{{ t.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- input row -->
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 18px 22px;border-top:1px solid #e7e3db;background:#fff">
+        <div style="flex:1;background:#f0eee9;border-radius:22px;padding:12px 16px;font-size:13px;color:{{ compose.inputColor }};min-height:20px">{{ compose.inputText }}</div>
+        <div class="btn" onClick="{{ compose.onSend }}" style="width:44px;height:44px;border-radius:50%;background:{{ compose.sendBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none">↑</div>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    // flag: green (ready), amber (monitor), red (flagged)
+    this.squad = [
+      { name:'R. Sharma', role:'SEAM', roleFull:'Seam bowler', readiness:41, acwr:'1.48', balls:398, flag:'red',
+        note:'ACWR spike · high bowling load', rec:'Pull from today\u2019s bowling. Spike in acute load — cap to recovery + light skills. Reassess tomorrow AM.' },
+      { name:'K. Patel', role:'ALL', roleFull:'All-rounder', readiness:54, acwr:'1.36', balls:305, flag:'red',
+        note:'Poor sleep 2 nights · sore', rec:'Reduce intensity. Two nights broken sleep and elevated soreness — swap power work for tempo + mobility.' },
+      { name:'A. Nair', role:'SPIN', roleFull:'Spin bowler', readiness:63, acwr:'1.29', balls:352, flag:'amber',
+        note:'Approaching load ceiling', rec:'Train as planned but monitor. ACWR at upper edge of safe zone — keep bowling volume flat this week.' },
+      { name:'D. Verma', role:'KEEP', roleFull:'Wicket-keeper', readiness:68, acwr:'1.18', balls:0, flag:'amber',
+        note:'HRV down vs baseline', rec:'Green to train. HRV slightly suppressed — favour strength over conditioning today, prioritise sleep.' },
+      { name:'A. Kohli', role:'SEAM', roleFull:'Seam bowler', readiness:84, acwr:'1.11', balls:312, flag:'green',
+        note:'Optimal · progressing well', rec:'Full session as planned. Readiness optimal and load well managed. Good day to push power work.' },
+      { name:'M. Singh', role:'BAT', roleFull:'Top-order batter', readiness:88, acwr:'0.96', balls:0, flag:'green',
+        note:'Fresh · recovered', rec:'Full session as planned. Fully recovered — good candidate for a high-intensity speed block.' },
+      { name:'S. Iyer', role:'BAT', roleFull:'Middle-order batter', readiness:80, acwr:'1.04', balls:0, flag:'green',
+        note:'Ready to train', rec:'Full session as planned. All markers in range.' },
+    ];
+    // per-flag messaging content
+    this.msg = {
+      red:   { alert:'Load flag triggered — acute workload is well above the 28-day average. Recommend pulling from today\u2019s high-intensity work.',
+               templates:['Take today as recovery — no bowling.','Come see me before the session.','Swap to mobility + light skills only.'] },
+      amber: { alert:'Approaching the load ceiling — markers are trending the wrong way. Worth keeping an eye on volume this week.',
+               templates:['Train as planned, but flag if sore.','Keep bowling volume flat today.','Prioritise sleep tonight — check in AM.'] },
+      green: { alert:'All markers in range — cleared to train. Good window for a high-quality session.',
+               templates:['Green light — full session today.','Great numbers, keep it up.','Good day to push the power work.'] },
+    };
+    // week planner — team sessions, avg load, and who's in
+    this.plannerData = [
+      { dow:'MON', date:1, session:'Upper-Body Push', sub:'Full squad · gym', load:384, max:450, flagN:0,
+        roster:[['Full squad','green','strength']] },
+      { dow:'TUE', date:2, session:'Speed & Agility', sub:'Outfield · sprints', load:300, max:450, flagN:1,
+        roster:[['R. Sharma','red','modified'],['K. Patel','green','full'],['M. Singh','green','full'],['S. Iyer','green','full']] },
+      { dow:'WED', date:3, session:'Recovery + Mobility', sub:'Light · optional bowling', load:90, max:450, flagN:0,
+        roster:[['Full squad','green','recovery']] },
+      { dow:'THU', date:4, session:'Lower Pull & Trunk', sub:'Full squad · gym', load:410, max:450, flagN:2,
+        roster:[['R. Sharma','red','strength only'],['K. Patel','red','reduced'],['A. Nair','amber','monitor'],['Rest','green','as planned']] },
+      { dow:'FRI', date:5, session:'Nets + Throwing', sub:'Skills · match prep', load:220, max:450, flagN:1,
+        roster:[['A. Nair','amber','capped volume'],['Batters','green','full nets'],['Keepers','green','full']] },
+      { dow:'SAT', date:6, session:'Lower-Body Power', sub:'Today · gym', load:340, max:450, flagN:2, today:true,
+        roster:[['R. Sharma','red','pulled'],['K. Patel','red','tempo swap'],['A. Kohli','green','full'],['M. Singh','green','full']] },
+      { dow:'SUN', date:7, session:'Rest day', sub:'Full recovery', load:0, max:450, flagN:0, rest:true,
+        roster:[['Full squad','green','rest']] },
+    ];
+    this.state = { filter:'all', sel:null, composing:false, input:'', sent:'', tab:'squad', daySel:5 };
+  }
+
+  goSquad = () => this.setState({ tab:'squad' });
+  goPlanner = () => this.setState({ tab:'planner' });
+  selDay = (i) => this.setState({ daySel:i });
+
+  rank = { red:0, amber:1, green:2 };
+  setFilter = (f) => this.setState({ filter:f });
+  open = (i) => this.setState({ sel:i });
+  close = () => this.setState({ sel:null });
+  openCompose = () => this.setState({ composing:true, input:'', sent:'' });
+  closeCompose = () => this.setState({ composing:false });
+  insertTemplate = (text) => this.setState({ input:text });
+  send = () => this.setState(st => st.input ? { sent:st.input, input:'' } : {});
+
+  renderVals(){
+    const RED='#d64530', AMBER='#c58a1a', GREEN='#1f9d55';
+    const flagColor = { red:RED, amber:AMBER, green:GREEN };
+    const flagBgCol = { red:'#fbeeeb', amber:'#f7efe0', green:'#e8f5ee' };
+    const st = this.state;
+
+    // sort: primary by risk rank (red→green), then ascending readiness (worst first)
+    const ordered = this.squad.map((p,i)=>({p,i})).sort((a,b)=>{
+      const r = this.rank[a.p.flag]-this.rank[b.p.flag];
+      if(r!==0) return r;
+      return a.p.readiness-b.p.readiness;
+    });
+
+    const visible = ordered.filter(({p})=> st.filter==='all' || p.flag===st.filter);
+    const players = visible.map(({p,i})=>{
+      const initials = p.name.split(' ').map(s=>s[0]).join('').slice(0,2);
+      return {
+        initials, name:p.name, role:p.role, note:p.note,
+        readiness:p.readiness, acwr:p.acwr, flag:flagColor[p.flag],
+        avBg: flagBgCol[p.flag], avColor: flagColor[p.flag],
+        noteColor: p.flag==='green' ? 'rgba(0,0,0,.45)' : flagColor[p.flag],
+        onTap: ()=>this.open(i),
+      };
+    });
+
+    const count = (f)=>this.squad.filter(p=>p.flag===f).length;
+    const active = (f)=> st.filter===f;
+    const chip = (f, base)=>({
+      bg: active(f) ? base : '#fff',
+      border: active(f) ? flagColor[f]||'#1a1a1a' : '#e7e3db',
+    });
+
+    const sel = st.sel!=null ? this.squad[st.sel] : null;
+    const sheet = sel ? {
+      initials: sel.name.split(' ').map(s=>s[0]).join('').slice(0,2),
+      name: sel.name, roleFull: sel.roleFull, readiness: sel.readiness, acwr: sel.acwr, balls: sel.balls,
+      flag: flagColor[sel.flag], flagBg: flagBgCol[sel.flag], recBg: flagBgCol[sel.flag], rec: sel.rec,
+      avBg: flagBgCol[sel.flag], avColor: flagColor[sel.flag],
+      status: sel.flag==='red'?'FLAGGED':(sel.flag==='amber'?'MONITOR':'READY'),
+    } : {};
+
+    const allC = chip('all','#efedea');
+    const gC = chip('green','#e8f5ee');
+    const aC = chip('amber','#f7efe0');
+    const rC = chip('red','#fbeeeb');
+
+    // message composer
+    const msgFlag = sel ? sel.flag : 'green';
+    const mm = this.msg[msgFlag];
+    const compose = sel ? {
+      initials: sel.name.split(' ').map(s=>s[0]).join('').slice(0,2),
+      name: sel.name, roleFull: sel.roleFull,
+      flag: flagColor[sel.flag], avBg: flagBgCol[sel.flag], avColor: flagColor[sel.flag],
+      status: sel.flag==='red'?'FLAGGED':(sel.flag==='amber'?'MONITOR':'READY'),
+      alert: mm.alert,
+      templates: mm.templates.map(t=>({
+        label:t, onTap:()=>this.insertTemplate(t),
+        bg: st.input===t ? '#1a1a1a' : '#fff',
+        border: st.input===t ? '#1a1a1a' : '#d9d5cd',
+        color: st.input===t ? '#fff' : '#1a1a1a',
+      })),
+      hasDraft: !!st.sent, draft: st.sent,
+      inputText: st.input || 'Message…',
+      inputColor: st.input ? '#1a1a1a' : 'rgba(0,0,0,.4)',
+      sendBg: st.input ? '#d64530' : '#d9d5cd',
+      onSend: this.send,
+    } : { templates:[] };
+
+    // week planner
+    const loadColorFor = (load,max)=> load===0 ? '#c9c4ba' : (load/max>=0.85 ? RED : (load/max>=0.6 ? AMBER : GREEN));
+    const planner = this.plannerData.map((d,i)=>{
+      const on = st.daySel===i;
+      const lc = loadColorFor(d.load, d.max);
+      return {
+        dow:d.dow, date:d.date, session:d.session, sub:d.sub, onTap:()=>this.selDay(i),
+        cardBg: on ? '#1a1a1a' : (d.today ? '#fff' : '#fff'),
+        cardBorder: on ? '#1a1a1a' : (d.today ? RED : '#e7e3db'),
+        dowColor: on ? 'rgba(255,255,255,.55)' : (d.today ? RED : 'rgba(0,0,0,.4)'),
+        dateColor: on ? '#fff' : (d.today ? RED : '#1a1a1a'),
+        divider: on ? 'rgba(255,255,255,.15)' : '#efedea',
+        titleColor: on ? '#fff' : '#1a1a1a',
+        subColor: on ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.45)',
+        trackBg: on ? 'rgba(255,255,255,.15)' : '#eceae6',
+        loadW: Math.round(d.load/d.max*100)+'%',
+        loadColor: on && d.load>0 ? '#fff' : lc,
+        load: d.load>0 ? d.load : '—',
+        flags: d.flagN>0 ? d.flagN+' flagged' : (d.rest?'rest':'all clear'),
+      };
+    });
+    const selD = this.plannerData[st.daySel];
+    const dowFull = { MON:'Monday',TUE:'Tuesday',WED:'Wednesday',THU:'Thursday',FRI:'Friday',SAT:'Saturday',SUN:'Sunday' };
+    const roster = selD.roster.map((r,idx)=>({
+      name:r[0], flag:flagColor[r[1]], plan:r[2],
+      statusColor: r[1]==='green' ? 'rgba(0,0,0,.45)' : flagColor[r[1]],
+      border: idx===selD.roster.length-1 ? 'transparent' : '#efedea',
+    }));
+    const avgLoad = Math.round(this.plannerData.reduce((n,d)=>n+d.load,0)/this.plannerData.length);
+
+    return {
+      isSquad: st.tab==='squad', isPlanner: st.tab==='planner',
+      goSquad:this.goSquad, goPlanner:this.goPlanner,
+      squadTabBg: st.tab==='squad'?'#1a1a1a':'#f0eee9', squadTabColor: st.tab==='squad'?'#fff':'rgba(0,0,0,.5)',
+      plannerTabBg: st.tab==='planner'?'#1a1a1a':'#f0eee9', plannerTabColor: st.tab==='planner'?'#fff':'rgba(0,0,0,.5)',
+      planner, roster, weekLoad: avgLoad, dayTitle: dowFull[selD.dow]+' '+selD.date,
+      total: this.squad.length, nGreen:count('green'), nAmber:count('amber'), nRed:count('red'),
+      openCompose:this.openCompose, closeCompose:this.closeCompose,
+      showCompose: st.sel!=null && st.composing, compose,
+      onAll:()=>this.setFilter('all'), onGreen:()=>this.setFilter('green'), onAmber:()=>this.setFilter('amber'), onRed:()=>this.setFilter('red'),
+      allBg:allC.bg, allBorder: active('all')?'#1a1a1a':'#e7e3db', allNumColor:'#1a1a1a',
+      greenBg:gC.bg, greenBorder:gC.border, amberBg:aC.bg, amberBorder:aC.border, redBg:rC.bg, redBorder:rC.border,
+      players,
+      listTitle: st.filter==='all'?'ALL ATHLETES':(st.filter==='green'?'READY TO TRAIN':(st.filter==='amber'?'MONITOR':'FLAGGED — ACTION NEEDED')),
+      showSheet: st.sel!=null, sheet, closeSheet:this.close,
+    };
+  }
+}
+</script>
+</body>
+</html>
